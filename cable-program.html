@@ -1,0 +1,2162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>برنامج الكابلات والوصلات</title>
+<style>
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;overflow-x:clip;max-width:100%}
+body{overflow-x:clip;max-width:100%;overscroll-behavior-x:none}
+img,svg,video,canvas,table,input,select,textarea,button{max-width:100%}
+header,nav,main{max-width:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#f3f5f7;color:#17202a;font-size:16px;line-height:1.5}
+header{background:#14532d;color:#fff;padding:14px 16px 10px}
+header h1{font-size:20px;margin:0}header p{margin:2px 0 0;font-size:13px;opacity:.92}
+nav{display:flex;gap:6px;padding:8px;background:#fff;position:sticky;top:0;z-index:19;box-shadow:0 1px 4px #0002;overflow-x:auto}
+nav button{flex:1;min-width:0;white-space:nowrap;padding:10px 4px;border:1px solid #cbd5e1;background:#fff;border-radius:10px;font-size:15px;font-weight:700;color:#334155}
+nav button.on{background:#14532d;color:#fff;border-color:#14532d}
+main{max-width:640px;margin:0 auto;padding:12px 12px 40px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px;margin:0 0 12px;box-shadow:0 1px 3px #0001}
+.card h2{font-size:18px;margin:0 0 4px}.sub{color:#64748b;font-size:14px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.num{background:#f1f5f9;border-radius:10px;padding:8px 4px;text-align:center}
+.num b{display:block;font-size:19px;direction:ltr}.num span{font-size:12px;color:#64748b}
+.stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
+.stage{border:1px solid #bbf7d0;background:#f0fdf4;border-radius:10px;padding:7px 4px;text-align:center}
+.stage b{display:block;font-size:17px;direction:ltr}.stage span{font-size:13px;color:#166534;font-weight:700}
+.out{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:9px 11px;margin:8px 0;font-size:15px}
+.out b{direction:ltr;display:inline-block}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button{font-family:inherit;cursor:pointer}
+.btn{flex:1;min-width:120px;padding:12px;border:0;border-radius:11px;background:#14532d;color:#fff;font-size:16px;font-weight:700}
+.btn.alt{background:#e2e8f0;color:#1e293b}.btn.warn{background:#b45309}.btn.danger{background:#b91c1c}
+.btn.small{flex:none;min-width:0;padding:8px 12px;font-size:14px}
+label{display:block;font-weight:700;margin:12px 0 5px;font-size:15px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #94a3b8;border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:#17202a}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+details{margin-top:14px;border:1px dashed #94a3b8;border-radius:12px;padding:10px 12px}
+summary{font-weight:800;cursor:pointer;padding:4px 0}
+.seg{display:flex;gap:8px}.seg button{flex:1;min-width:0;padding:13px 4px;border-radius:11px;border:2px solid #cbd5e1;background:#fff;font-size:16px;font-weight:800}
+.seg button.on{border-color:#14532d;background:#dcfce7;color:#14532d}
+.alert{background:#fef9c3;border:1px solid #facc15;border-radius:12px;padding:11px 13px;margin:12px 0;font-size:15px}
+.note{background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:11px 13px;font-size:14px;margin:0 0 12px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px 4px;border-bottom:1px solid #e2e8f0;text-align:right;vertical-align:top}
+td.n,th.n{direction:ltr;text-align:left;white-space:nowrap;padding-left:12px;padding-right:6px}
+td.n{font-size:17px;font-weight:700;vertical-align:middle}
+/* أزرار تعديل/حذف في سطر البيان: بعيدة عن رقم الكمية، فوق بعض وبعرض واحد */
+td.act{width:72px;padding-right:12px;padding-left:0;vertical-align:middle}
+td.act .btn.small{display:block;width:100%;margin:0 0 7px;padding:8px 6px}
+td.act .btn.small:last-child{margin-bottom:0}
+.day-body td{vertical-align:middle}
+.store-near{background:#fff7ed;border:1px solid #fed7aa;border-radius:11px;padding:10px 12px;margin:10px 0}
+.store-exact{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:11px;padding:10px 12px;margin:10px 0}
+.empty{text-align:center;color:#64748b;padding:28px 10px}
+.tag{display:inline-block;background:#e0f2fe;color:#075985;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700}
+.tag.ready{background:#dcfce7;color:#166534}.tag.wait{background:#fef3c7;color:#92400e}
+.modal{position:fixed;inset:0;background:#0008;z-index:50;display:none;align-items:flex-end;justify-content:center}
+.modal.open{display:flex}.sheet{background:#fff;width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px 26px}
+.sheet h2{margin:0 0 6px;font-size:19px}
+.toast{position:fixed;bottom:18px;right:16px;left:16px;max-width:600px;margin:auto;background:#14532d;color:#fff;padding:13px;border-radius:12px;text-align:center;font-weight:700;z-index:60;display:none}
+.spec{overflow-wrap:break-word;font-size:14px;color:#334155;background:#f8fafc;border-radius:10px;padding:9px 11px;margin:8px 0}
+h3{margin:16px 0 6px;font-size:16px}
+.card.fold{padding:0;overflow:hidden}
+.fold-btn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border:0;padding:15px 14px;font-size:17px;font-weight:800;text-align:right;color:#17202a}
+.fold-btn .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.fold-btn .chev{color:#14532d;font-size:15px;flex:none}
+.fold-body{padding:0 14px 14px}
+@media(max-width:380px){nav button{font-size:13px}.num b{font-size:16px}header h1{font-size:18px}}
+#sync-bar{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:9px 12px;margin:0 0 12px;font-size:14px;font-weight:700}
+.sync-dot{width:11px;height:11px;border-radius:50%;background:#f59e0b;flex:none}
+.sync-dot.ok{background:#16a34a}.sync-dot.off{background:#dc2626}
+.sync-dot.syncing,.sync-dot.dirty{background:#f59e0b}
+#sync-text{flex:1;min-width:0;overflow-wrap:break-word}
+#sync-btn{flex:none;padding:7px 12px;border:0;border-radius:9px;background:#14532d;color:#fff;font-size:13px;font-weight:700}
+#supervisor-line{font-weight:800}
+.perm-row{display:flex;align-items:center;gap:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:11px;padding:12px;margin:8px 0;font-weight:700;cursor:pointer}
+.perm-row input{width:24px;height:24px;flex:none;margin:0;accent-color:#14532d}
+.perm-row small{display:block;color:#64748b;font-weight:400}
+#logout-btn{float:left;padding:8px 14px;border:1px solid #ffffff88;background:transparent;color:#fff;border-radius:9px;font-size:14px;font-weight:700}
+#login-screen{max-width:480px;margin:24px auto 0}
+header #sync-bar{max-width:616px;margin:10px auto 2px;color:#17202a}
+@media(max-width:640px){nav{flex-wrap:wrap;overflow-x:visible}nav button{flex:1 1 30%;min-height:48px;font-size:15px;white-space:normal;line-height:1.25}.card.fold{scroll-margin-top:128px}}
+.day-fold{border:1px solid #e2e8f0;border-radius:12px;margin:8px 0;overflow:hidden}
+.day-btn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;background:#f8fafc;border:0;padding:12px;font-size:15px;font-weight:800;text-align:right;color:#17202a}
+.day-btn .tot{font-weight:700;color:#166534;font-size:13px}
+.day-body{padding:2px 10px 10px}
+.prod-fold,.del-fold{border:1px dashed #94a3b8;border-radius:12px;margin:14px 0 0;overflow:hidden}
+.search-card{padding:10px 12px}
+.search-wrap{position:relative}
+.search-card input{font-size:16px;padding-left:48px}
+#search-clear{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:#e2e8f0;color:#334155;font-size:17px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center}
+#search-clear[hidden]{display:none}
+.card.fold,.day-fold,.prod-fold,.del-fold{cursor:pointer}
+.card.fold{scroll-margin-top:72px}
+#update-bar{width:100%;padding:15px 14px;border:0;border-radius:13px;background:#b45309;color:#fff;font-size:18px;font-weight:800;margin:0 0 12px;box-shadow:0 2px 8px #0003}
+#update-bar:disabled{opacity:.75}
+.mini-row{display:flex;align-items:center;gap:8px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:11px;padding:10px 12px;margin:8px 0;font-weight:700}
+.mini-row .grow{flex:1;min-width:0;overflow-wrap:break-word}
+/* ===== الشكل الأبيض الصناعي البرتقالي (اختيار بوب 2027-01-01) =====
+   شكل بس: نفس الشاشات وطريقة الشغل والبيانات والمزامنة.
+   الألوان من عينة «أبيض صناعي برتقالي»: أبيض، برتقالي #f06423،
+   عنبري #ffb020، بني غامق للرأس، وخلفية دافئة فاتحة. */
+:root{--bg:#f7f5f1;--card:#fff;--ink:#25211c;--mut:#7b7268;
+ --line:#ece4da;--accent:#f06423;--accent2:#ffb020;--soft:#fff0e7;
+ --soft2:#faf6f0;--track:#eee4d8;--hero:linear-gradient(135deg,#2b2119,#7a3a16);
+ --shadow:0 6px 20px rgba(90,55,20,.10)}
+body{background:var(--bg);color:var(--ink)}
+header{background:var(--hero);padding:18px 16px 16px;
+ border-radius:0 0 26px 26px;box-shadow:0 12px 28px rgba(90,55,20,.25)}
+header h1,header p{max-width:640px;margin-inline:auto}
+header h1{font-size:21px}
+header h1::before{content:"🔌";display:inline-grid;place-items:center;
+ width:42px;height:42px;margin-inline-end:10px;vertical-align:-12px;
+ background:linear-gradient(135deg,var(--accent),var(--accent2));
+ border-radius:14px;font-size:22px;box-shadow:0 8px 18px rgba(0,0,0,.3)}
+header p{color:#f3ddcb;opacity:1}
+#supervisor-line{color:#ffd9bd}
+#logout-btn{border-radius:12px;background:#ffffff22;border-color:#ffffff44}
+header #sync-bar{border:0;border-radius:16px;color:var(--ink);
+ box-shadow:0 6px 18px rgba(0,0,0,.18);margin-top:14px}
+#sync-btn{background:var(--accent);border-radius:11px;padding:8px 14px}
+main{padding:16px 14px 124px}
+section[id^="tab-"]:not([hidden]){animation:riseIn .38s cubic-bezier(.2,.8,.3,1)}
+@keyframes riseIn{from{opacity:0;transform:translateY(12px)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;
+ padding:16px;box-shadow:var(--shadow)}
+.card h2{font-size:19px}.sub{color:var(--mut)}
+.card.fold{padding:0;transition:border-color .3s,box-shadow .3s}
+.card.fold.open{border-color:#f6c39c;box-shadow:0 12px 28px rgba(90,55,20,.14)}
+.fold-btn{padding:16px;font-size:17px;color:var(--ink);border-radius:22px}
+.fold-btn .chev{color:#c24e12;background:var(--soft);border-radius:999px;
+ padding:5px 12px;font-size:13px;transition:.3s}
+.card.fold.open .fold-btn .chev{background:var(--accent);color:#fff}
+.fold-body{padding:0 16px 16px;animation:foldIn .38s cubic-bezier(.2,.8,.3,1)}
+.day-body{animation:foldIn .32s cubic-bezier(.2,.8,.3,1)}
+@keyframes foldIn{from{opacity:0;transform:translateY(-6px)}}
+.spec{background:var(--soft2);border:1px solid var(--line);border-radius:14px;
+ padding:10px 12px;color:#4a4238}
+.num{background:var(--soft2);border:1px solid var(--line);border-radius:15px;
+ padding:10px 4px}
+.num b{font-size:21px;color:var(--ink)}
+.num span{color:var(--mut)}
+.stage{border:1px solid var(--line);background:var(--soft2);border-radius:15px;
+ padding:10px 4px}
+.stage::before{display:block;font-size:19px;line-height:1.2}
+.stage:nth-child(1)::before{content:"✂️"}
+.stage:nth-child(2)::before{content:"🗜️"}
+.stage:nth-child(3)::before{content:"🔥"}
+.stage b{font-size:19px}.stage span{color:#c24e12}
+.progress{height:10px;background:var(--track);border-radius:99px;
+ overflow:hidden;margin:12px 0 4px}
+.progress i{display:block;height:100%;border-radius:99px;
+ background:linear-gradient(90deg,var(--accent),var(--accent2));
+ transition:width .7s cubic-bezier(.2,.8,.3,1)}
+.progress-note{font-size:12px;color:var(--mut);text-align:left;direction:ltr}
+.out{background:var(--soft);border:1px solid #f6c39c;border-radius:14px}
+.btn{background:linear-gradient(135deg,var(--accent),#ff7a33);border-radius:15px;
+ padding:13px;box-shadow:0 8px 18px rgba(240,100,35,.28);transition:.2s}
+.btn:active{transform:scale(.98)}
+.btn.alt{background:var(--soft);color:#9a3d0d;box-shadow:none}
+.btn.warn{background:linear-gradient(135deg,#d97706,var(--accent2));
+ color:#3a2700;box-shadow:0 8px 18px rgba(217,119,6,.25)}
+.btn.danger{background:linear-gradient(135deg,#b91c1c,#dc2626);
+ box-shadow:0 8px 18px rgba(185,28,28,.25)}
+.btn.small{border-radius:11px;padding:9px 12px}
+input,select,textarea{border:1.5px solid var(--line);border-radius:14px;
+ background:#fffdfa;color:var(--ink);padding:13px;outline:0;transition:.2s}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);
+ box-shadow:0 0 0 4px rgba(240,100,35,.16)}
+details{border:1.5px dashed #e3cdb4;border-radius:16px;background:var(--soft2)}
+.seg button{border:1.5px solid var(--line);border-radius:14px;background:#fff;
+ transition:.25s}
+.seg button.on{border-color:var(--accent);background:var(--soft);color:#9a3d0d}
+.alert{background:#fff7e6;border:1px solid #f0d48a;border-radius:16px}
+.note{background:var(--soft);border:1px solid #f6c39c;border-radius:16px}
+th,td{border-bottom:1px solid var(--line)}
+td.n{font-size:18px}
+.day-fold{border:1px solid var(--line);border-radius:16px}
+.day-btn{background:var(--soft2);color:var(--ink);padding:13px}
+.day-btn .tot{color:#c24e12}
+.day-btn .chev{color:#c24e12;background:var(--soft);border-radius:999px;
+ padding:4px 11px;font-size:13px}
+.prod-fold,.del-fold{border:1.5px dashed #e3cdb4;border-radius:16px}
+.search-card{padding:10px}
+.search-card input{border-radius:15px;background:#fff}
+#search-clear{background:var(--soft);color:#c24e12}
+.store-near{background:var(--soft);border:1px solid #f6c39c;border-radius:14px}
+.store-exact{background:#ecfdf3;border:1px solid #a7e8c0;border-radius:14px}
+.tag{background:var(--soft);color:#9a3d0d}
+.tag.ready{background:#dcfce7;color:#166534}
+.tag.wait{background:#fef3c7;color:#92400e}
+.perm-row{background:var(--soft2);border:1px solid var(--line);border-radius:14px}
+.perm-row input{accent-color:var(--accent)}
+.perm-row small{color:var(--mut)}
+.mini-row{background:var(--soft2);border:1px solid var(--line);border-radius:14px}
+.sheet{border-radius:24px 24px 0 0;padding:20px 16px 28px;
+ animation:sheetUp .35s cubic-bezier(.2,.8,.3,1)}
+@keyframes sheetUp{from{transform:translateY(36px);opacity:.5}}
+.toast{bottom:104px;background:#2b2119;border-radius:99px;
+ box-shadow:0 12px 26px rgba(43,33,25,.35)}
+#update-bar{background:linear-gradient(135deg,var(--accent),var(--accent2));
+ border-radius:16px;box-shadow:0 10px 22px rgba(240,100,35,.35)}
+.empty{color:var(--mut)}
+/* وجه الدخول: كارت أبيض بأيقونة فيشة برتقالية */
+#login-screen{margin-top:28px}
+#login-screen .card{border-radius:28px;padding:26px 22px;text-align:center;
+ box-shadow:0 18px 42px rgba(90,55,20,.16)}
+#login-screen .card::before{content:"🔌";display:grid;place-items:center;
+ width:78px;height:78px;margin:4px auto 16px;font-size:40px;border-radius:24px;
+ background:linear-gradient(135deg,var(--accent),var(--accent2));
+ box-shadow:0 14px 28px rgba(240,100,35,.35);animation:plugFloat 3.5s ease-in-out infinite}
+@keyframes plugFloat{50%{transform:translateY(-6px)}}
+#login-screen h2{font-size:24px;text-align:center}
+#login-screen .sub{text-align:center}
+#login-screen label{text-align:right}
+#login-screen .btn{font-size:18px;padding:15px}
+/* شريط تبويبات سفلي بأيقونات زي التطبيقات الاحترافية،
+   وزرار «＋ جديد» بارز. الإعدادات تبويب عادي في الشريط. */
+nav#tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+ width:min(640px,100%);z-index:30;flex-wrap:nowrap;overflow:visible;
+ background:rgba(255,255,255,.96);backdrop-filter:blur(14px);
+ border-top:1px solid var(--line);box-shadow:0 -6px 24px rgba(90,55,20,.10);
+ padding:8px 6px calc(8px + env(safe-area-inset-bottom));gap:2px}
+nav#tabs button{flex:1 1 0;min-width:0;min-height:0;display:flex;
+ flex-direction:column;align-items:center;gap:2px;padding:6px 0;
+ border:0;border-radius:14px;background:transparent;color:var(--mut);
+ font-size:11px;font-weight:700;line-height:1.25;white-space:nowrap;
+ transition:.25s}
+nav#tabs button .ic{font-size:22px;line-height:1.15;transition:.25s}
+nav#tabs button.on{background:var(--soft);color:#c24e12;border:0}
+nav#tabs button.on .ic{transform:translateY(-2px) scale(1.12)}
+nav#tabs button.fab{color:#c24e12}
+nav#tabs button.fab .ic{width:52px;height:52px;margin-top:-28px;
+ display:grid;place-items:center;border-radius:18px;font-size:30px;
+ background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;
+ border:4px solid var(--bg);box-shadow:0 12px 24px rgba(240,100,35,.4)}
+nav#tabs button.fab.on{background:transparent}
+@media(max-width:380px){nav#tabs button{font-size:10px}
+ nav#tabs button .ic{font-size:20px}.num b{font-size:18px}
+ header h1{font-size:19px}}
+@media(prefers-reduced-motion:reduce){
+ *{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><button id="logout-btn" hidden onclick="logout()">تسجيل خروج</button><h1>برنامج الكابلات والوصلات</h1><p>تقطيع ← كبس ← حقن ← الخارج</p><p id="supervisor-line"></p><div id="sync-bar"><span id="sync-dot" class="sync-dot syncing"></span><span id="sync-text">جاري الاتصال بالسيرفر…</span><button id="sync-btn" onclick="syncNow()">مزامنة دلوقتي</button></div></header>
+<nav id="tabs" style="display:none"></nav>
+<main>
+<section id="login-screen" hidden></section>
+<section id="tab-active"></section>
+<section id="tab-new" hidden></section>
+<section id="tab-daily" hidden></section>
+<section id="tab-store" hidden></section>
+<section id="tab-archive" hidden></section>
+<section id="tab-settings" hidden></section>
+</main>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+const KEY="cableProgramUnifiedV1";
+let ROLE=null;
+const DB_BASE=window.CABLE_DB_BASE||"https://flix-cables-default-rtdb.europe-west1.firebasedatabase.app/cables";
+const $=s=>document.querySelector(s);
+const fmt=n=>Number(n||0).toLocaleString("en-US");
+const today=()=>new Date().toISOString().slice(0,10);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let tab="active", openOrderId=null, openDailyId=null, dailyStage="cut";
+let openDailyDay=null, openProdLogId=null, openDeliveryLogId=null, activeSearch="", backupListHtml="";
+function seed(){return{orders:[],warehouse:[],settings:{supervisorName:"سارة",permissions:{dailyEntry:true,viewActive:true,deleteDaily:true,store:false,delivery:false},supervisors:[{id:"sup-main",name:"سارة",permissions:{dailyEntry:true,viewActive:true,deleteDaily:true,store:false,delivery:false}}],workers:[],updatedAt:0}}}
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))||JSON.parse(localStorage.getItem("cableProgramManagerV1"))||JSON.parse(localStorage.getItem("cableProgramSaraV1"))||seed()}catch(e){S=seed()}
+let META;
+try{META=JSON.parse(localStorage.getItem(KEY+"_meta"))||null}catch(e){META=null}
+if(!META)META={baseUpdatedAt:0,dirty:!!(S.orders&&S.orders.length),lastSyncAt:0};
+function persistLocal(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){persistLocal();META.dirty=true;persistMeta();
+ setSyncStatus("dirty","في تعديلات بتترفع للسيرفر…");schedulePush()}
+const isLamp=o=>o.itemType==="وصلة لمبة";
+const finished=o=>isLamp(o)?o.stages.cut:o.stages.inject;
+// الخارج المحسوب: المحذوف «ما يتحسبش» بره الحساب خالص، والمخفي
+// «يتحسب على الحساب» (hidden) لسه جوه الحساب رغم إنه مش ظاهر.
+const delivered=o=>o.deliveries.filter(d=>!d.deleted).reduce((a,d)=>a+ +d.qty,0);
+const ready=o=>Math.max(0,finished(o)-delivered(o));
+// أوردر اتقفل عشان الخارج كمّل المطلوب، وبعدين دفعة اتحذفت أو
+// قلّت: الخارج بقى ناقص، فالأوردر يرجع شغال والكمية ترجع في
+// الرصيد (جاهز عندك وفاضل للعميل). الإقفال اليدوي اللي حوّل
+// باقي للمخزن ما بيتلعبش فيه هنا عشان ما يحصلش عدّ مرتين.
+function reopenIfDeliveryIncomplete(o){
+ if(o.status==="archived"&&o.closeReason==="اكتمل الخارج"&&delivered(o)<o.qty){
+  o.status="active";delete o.closedAt;delete o.closeReason;delete o.closedAtTs;
+  o.reopenedAt=Date.now();
+  o.metaUpdatedAt=Math.max(Date.now(),(o.metaUpdatedAt||0)+1);return true}
+ return false}
+const waitPress=o=>isLamp(o)?0:Math.max(0,o.stages.cut-o.stages.press);
+const waitInject=o=>isLamp(o)?0:Math.max(0,o.stages.press-o.stages.inject);
+const stageName={cut:"تقطيع",press:"كبس",inject:"حقن"};
+const stateName={waitPress:"مستني كبس",waitInject:"مستني حقن",ready:"جاهز"};
+function specText(x){return [x.itemType,x.cableType,x.strands?("شعر "+x.strands):"",x.diameter?("قطر الشعر "+x.diameter):"",x.shape,x.material,x.color,x.plugType,x.length?("طول "+x.length+" سم"):""].filter(Boolean).join(" • ")}
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",2600)}
+function showModal(html){$("#sheet").innerHTML=html;$("#modal").classList.add("open")}
+function closeModal(){$("#modal").classList.remove("open")}
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+let confirmCb=null;
+function ask(title,body,okLabel,cb,danger,cancelLabel){confirmCb=cb;showModal(`<h2>${title}</h2><div>${body}</div><div class="row"><button class="btn ${danger?"danger":""}" onclick="doConfirm()">${okLabel}</button><button class="btn alt" onclick="closeModal()">${cancelLabel||"إلغاء"}</button></div>`)}
+function doConfirm(){closeModal();const cb=confirmCb;confirmCb=null;if(cb)cb()}
+function applyWithdraw(o,w,take){
+ if(w.state==="ready"){o.stages.cut+=take;if(!isLamp(o)){o.stages.press+=take;o.stages.inject+=take}}
+ else if(w.state==="waitInject"){o.stages.cut+=take;o.stages.press+=take}
+ else{o.stages.cut+=take}
+ const diffs=specDiffs(w,o),diffText=diffs.map(d=>d.text).join("، ");
+ o.prodLog.push({id:uid(),date:today(),stage:w.state==="ready"?(isLamp(o)?"cut":"inject"):w.state==="waitInject"?"press":"cut",worker:"من المخزن",qty:take,source:"store",storeSpec:specText(w),storeDiff:diffText,enteredBy:actorName(),enteredById:ROLE==="supervisor"?CURRENT_SUP_ID:"manager",updatedAt:Date.now()});
+ if(diffText)o.notes=((o.notes||"")+"\nاتسحب من المخزن "+fmt(take)+" بمواصفات مختلفة عن المطلوب: "+diffText+" ("+specText(w)+")").trim();
+}
+function withdrawToOrder(id){if(!canStore())return toast("المخزن مقفول من المدير");const o=findOrder(id);let total=0;
+ document.querySelectorAll(".withdraw-order").forEach(inp=>{
+  const q=+inp.value;if(!q||q<=0)return;
+  const w=S.warehouse.find(x=>x.id===inp.dataset.id);if(!w)return;
+  const take=Math.min(q,w.qty);w.qty-=take;total+=take;applyWithdraw(o,w,take)});
+ if(!total)return toast("اكتب كمية السحب من المخزن");
+ save();renderActive();toast(`اتسحب ${fmt(total)} من المخزن على الأوردر`)}
+function orderCard(o,archived){
+ const open=openOrderId===o.id;
+ const head=`<button class="fold-btn" onclick="toggleOrder('${o.id}')"><span class="nm">${esc(o.customer)} — ${esc(o.product||o.itemType)}${o.trial?' <span class="tag">تجريبي</span>':""}</span><span class="chev">${open?"▲ طي":"▼ فتح"}</span></button>`;
+ if(!open)return `<div class="card fold" data-fold="order" data-id="${o.id}" data-open="0">${head}</div>`;
+ const del=delivered(o),fin=finished(o);
+ const pct=o.qty>0?Math.min(100,Math.round(fin/o.qty*100)):0;
+ const stages=isLamp(o)
+  ?`<div class="stages" style="grid-template-columns:1fr"><div class="stage"><span>تقطيع (وصلة اللمبة تقطيع بس)</span><b>${fmt(o.stages.cut)}</b></div></div>`
+  :`<div class="stages">${["cut","press","inject"].map(k=>`<div class="stage"><span>${stageName[k]}</span><b>${fmt(o.stages[k])}</b></div>`).join("")}</div>`;
+ const prod=[...o.prodLog].filter(p=>!p.deleted).sort((a,b)=>b.date.localeCompare(a.date)).map(p=>`<tr><td>${p.date}</td><td>${stageName[p.stage]||p.stage}</td><td>${esc(p.worker)}${p.source?' <span class="tag">من المخزن</span>':""}${p.storeDiff?`<br><span class="sub">بمواصفات مختلفة: ${esc(p.storeDiff)}</span>`:""}${p.enteredBy?`<br><span class="sub">دخلها: ${esc(p.enteredBy)}</span>`:""}</td><td class="n">${fmt(p.qty)}</td></tr>`).join("");
+ const prodCount=o.prodLog.filter(p=>!p.deleted).length;
+ const canFixDel=canDelivery()&&(!archived||o.closeReason==="اكتمل الخارج");
+ const delCount=o.deliveries.filter(d=>!d.deleted&&!d.hidden).length;
+ const delOpen=openDeliveryLogId===o.id;
+ const dels=[...o.deliveries].filter(d=>!d.deleted&&!d.hidden).sort((a,b)=>b.date.localeCompare(a.date)).map(d=>`<tr><td>${d.date}</td><td class="n">${fmt(d.qty)}</td><td>${esc(d.note||"")}${d.enteredBy?`<br><span class="sub">سجلها: ${esc(d.enteredBy)}</span>`:""}${d.editedBy?`<br><span class="sub">عدّلها: ${esc(d.editedBy)}</span>`:""}</td>${canFixDel?`<td class="act"><button class="btn small alt" onclick="editDelivery('${o.id}','${d.id}')">تعديل</button> <button class="btn small danger" onclick="deleteDelivery('${o.id}','${d.id}')">حذف</button></td>`:""}</tr>`).join("");
+ const storeCands=(archived||!canStore())?[]:storeCandidates(o);
+ const storeBox=storeCands.length?`<div class="alert">${storeAlertHtml(storeCands,"withdraw-order")}
+ <div class="row"><button class="btn" onclick="withdrawToOrder('${o.id}')">سحب من المخزن</button></div></div>`:"";
+ return `<div class="card fold open" data-fold="order" data-id="${o.id}" data-open="1">${head}<div class="fold-body">
+ <div class="sub">${esc(o.itemType)} • مكنة ${o.machine} / برنامج ${esc(o.prog)}</div>
+ <div class="spec">${esc(specText(o))}${o.notes?"<br>ملاحظات: "+esc(o.notes):""}</div>
+ <div class="nums"><div class="num"><span>المطلوب</span><b>${fmt(o.qty)}</b></div><div class="num"><span>خلص إنتاج</span><b>${fmt(fin)}</b></div><div class="num"><span>فاضل إنتاج</span><b>${fmt(Math.max(0,o.qty-fin))}</b></div></div>
+ ${stages}
+ <div class="progress"><i style="width:${pct}%"></i></div><div class="progress-note">${pct}%</div>
+ <div class="nums"><div class="num"><span>مستني كبس</span><b>${fmt(waitPress(o))}</b></div><div class="num"><span>مستني حقن</span><b>${fmt(waitInject(o))}</b></div><div class="num"><span>جاهز عندك</span><b>${fmt(ready(o))}</b></div></div>
+ ${canDelivery()?`<div class="out">الخارج: طلع <b>${fmt(del)}</b> • فاضل للعميل <b>${fmt(Math.max(0,o.qty-del))}</b>${archived&&o.transferred?` • اتحول للمخزن <b>${fmt(o.transferred)}</b>`:""}</div>`:""}
+ ${storeBox}
+ ${(archived&&ROLE==="manager")||(!archived&&(canDelivery()||ROLE==="manager"))?`<div class="row">${archived?`<button class="btn" onclick="reopenOrder('${o.id}')">إرجاع للشغالة</button>`
+ :`${canDelivery()?`<button class="btn" onclick="deliveryForm('${o.id}')">تسجيل خارج</button>`:""}${ROLE==="manager"?`<button class="btn alt" onclick="editOrder('${o.id}')">تعديل الأوردر</button><button class="btn warn" onclick="closeOrderAsk('${o.id}')">إقفال الأوردر</button>`:""}`}
+ </div>`:""}
+ <div class="prod-fold" data-fold="prod" data-id="${o.id}" data-open="${openProdLogId===o.id?1:0}"><button class="day-btn" onclick="toggleProdLog('${o.id}')"><span>سجل الإنتاج <span class="tot">${prodCount?prodCount+" سطر":"لسه مفيش إنتاج"}</span></span><span class="chev">${openProdLogId===o.id?"▲ طي":"▼ فتح"}</span></button>${openProdLogId===o.id?`<div class="day-body">${prod?`<table><tr><th>التاريخ</th><th>المرحلة</th><th>العامل</th><th class="n">الكمية</th></tr>${prod}</table>`:'<p class="sub">لسه مفيش إنتاج متسجل.</p>'}</div>`:""}</div>
+ ${canDelivery()?`<div class="del-fold" data-fold="del" data-id="${o.id}" data-open="${delOpen?1:0}"><button class="day-btn" onclick="toggleDeliveryLog('${o.id}')"><span>سجل دفعات الخارج <span class="tot">${delCount?`إجمالي الخارج ${fmt(del)} • ${delCount} ${delCount===1?"دفعة":"دفعات"}`:del?`إجمالي الخارج ${fmt(del)}`:"لسه مفيش خارج"}</span></span><span class="chev">${delOpen?"▲ طي":"▼ فتح"}</span></button>${delOpen?`<div class="day-body">${dels?`<table><tr><th>التاريخ</th><th class="n">الكمية</th><th>ملاحظة</th>${canFixDel?"<th></th>":""}</tr>${dels}</table>`:'<p class="sub">لسه مفيش خارج متسجل.</p>'}</div>`:""}</div>`:""}
+ </div></div>`;
+}
+function toggleOrder(id){
+ const opening=openOrderId!==id,hadSearch=!!activeSearch;
+ openOrderId=opening?id:null;
+ openProdLogId=null;openDeliveryLogId=null;
+ // فتحت نتيجة البحث خلاص: الخانة تفضى لإدخال جديد والكروت كلها ترجع
+ if(opening&&tab==="active")activeSearch="";
+ renderActive();renderArchive();
+ if(opening&&hadSearch&&tab==="active"){
+  const card=document.querySelector(
+   '[data-fold="order"][data-id="'+id+'"]');
+  if(card&&typeof card.scrollIntoView==="function")
+   card.scrollIntoView({block:"start"})}}
+function toggleProdLog(id){openProdLogId=openProdLogId===id?null:id;renderActive();renderArchive()}
+function toggleDeliveryLog(id){openDeliveryLogId=openDeliveryLogId===id?null:id;renderActive();renderArchive()}
+// البحث: علامة X تظهر من أول حرف وتمسح على طول وترجع كل الكروت
+function onActiveSearch(el){activeSearch=el.value;
+ const x=$("#search-clear");if(x)x.hidden=!el.value;renderActiveList()}
+function clearActiveSearch(){activeSearch="";
+ const inp=$("#active-search"),x=$("#search-clear");
+ if(inp)inp.value="";if(x)x.hidden=true;
+ renderActiveList();if(inp)inp.focus()}
+function renderActive(){if(ROLE==="supervisor"&&!supervisorPerm("viewActive")){$("#tab-active").innerHTML='<div class="card empty">عرض الشغالة مقفول من المدير.</div>';return}const list=S.orders.filter(o=>o.status==="active"&&!o.deleted);
+ $("#tab-active").innerHTML=`<div class="card search-card"><div class="search-wrap"><input id="active-search" placeholder="🔎 بحث باسم العميل أو المنتج" value="${esc(activeSearch)}" oninput="onActiveSearch(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur()}"><button type="button" id="search-clear" aria-label="مسح البحث" title="مسح البحث" ${activeSearch?"":"hidden"} onclick="clearActiveSearch()">✕</button></div></div><div id="active-list"></div>`;
+ renderActiveList()}
+function renderActiveList(){const q=activeSearch.trim();
+ const list=S.orders.filter(o=>o.status==="active"&&!o.deleted&&(!q||(o.customer+" "+(o.product||"")+" "+o.itemType).includes(q)));
+ const box=$("#active-list");if(!box)return;
+ box.innerHTML=list.length?list.map(o=>orderCard(o,false)).join(""):(q?'<div class="card empty">مفيش أوردر مطابق للبحث.</div>':`<div class="card empty">مفيش أوردرات شغالة.<br>${ROLE==="manager"?"افتح أوردر جديد من تبويب «أوردر جديد».":"لما المدير يفتح أوردر هيظهر هنا."}</div>`)}
+function renderArchive(){if(ROLE!=="manager")return;const list=S.orders.filter(o=>o.status==="archived"&&!o.deleted);
+ $("#tab-archive").innerHTML=(list.length?list.map(o=>orderCard(o,true)).join(""):'<div class="card empty">الأرشيف فاضي.</div>')+`
+ <div class="card"><h2>النسخة الاحتياطية والبداية</h2>
+ <p class="sub">التصدير بينزل ملف JSON فيه البيانات (من غير كلمات السر). الاستيراد بيبدل البيانات الحالية باللي في الملف.</p>
+ <div class="row"><button class="btn" onclick="exportJSON()">تصدير نسخة احتياطية</button>
+ <label class="btn alt" style="text-align:center;margin:0">استيراد نسخة<input type="file" accept=".json,application/json" hidden onchange="importJSON(this)"></label></div>
+ <div class="row"><button class="btn danger" onclick="startZeroAsk()">ابدأ من الصفر (مسح التجريبي بس)</button></div></div>`}
+const findOrder=id=>S.orders.find(o=>o.id===id);
+function deliveryForm(id){if(!canDelivery())return toast("تسجيل الخارج مقفول من المدير");const o=findOrder(id);
+ showModal(`<h2>تسجيل خارج — ${esc(o.customer)}</h2>
+ <p class="sub">الجاهز عندك دلوقتي: <b>${fmt(ready(o))}</b> • فاضل للعميل: <b>${fmt(Math.max(0,o.qty-delivered(o)))}</b></p>
+ <label>التاريخ</label><input type="date" id="d-date" value="${today()}">
+ <label>كمية الدفعة</label><input type="number" id="d-qty" min="1" inputmode="numeric" placeholder="مثال: 1000">
+ <label>ملاحظة (اختياري)</label><input id="d-note" placeholder="مثال: استلمها العميل">
+ <div class="row"><button class="btn" onclick="saveDelivery('${id}')">حفظ الدفعة</button><button class="btn alt" onclick="closeModal()">إلغاء</button></div>`)}
+function saveDelivery(id){if(!canDelivery())return toast("تسجيل الخارج مقفول من المدير");const o=findOrder(id),q=+$("#d-qty").value,date=$("#d-date").value||today();
+ if(!q||q<=0)return toast("اكتب كمية صحيحة");
+ if(q>ready(o))return toast("الكمية أكبر من الجاهز عندك ("+fmt(ready(o))+")");
+ o.deliveries.push({id:uid(),date,qty:q,enteredBy:actorName(),enteredById:ROLE==="supervisor"?CURRENT_SUP_ID:"manager",updatedAt:Date.now(),note:$("#d-note").value.trim()});
+ let msg="اتسجلت دفعة الخارج";
+ if(delivered(o)>=o.qty){o.status="archived";openOrderId=null;o.closedAt=today();o.closedAtTs=Date.now();o.closeReason="اكتمل الخارج";o.metaUpdatedAt=Math.max(Date.now(),(o.metaUpdatedAt||0)+1);msg="الخارج كمل المطلوب، الأوردر اتقفل وراح الأرشيف 🎉"}
+ save();closeModal();render();toast(msg)}
+// تعديل دفعة خارج اتسجلت غلط: الكمية والتاريخ والملاحظة، بنفس
+// صلاحية الخارج. لو التعديل كمّل الخارج للمطلوب الأوردر يقفل
+// ويتأرشف زي التسجيل العادي بالظبط.
+function editDelivery(oid,did){
+ if(!canDelivery())return toast("تسجيل الخارج مقفول من المدير");
+ const o=findOrder(oid),d=o&&o.deliveries.find(x=>x.id===did&&!x.deleted&&!x.hidden);
+ if(!d)return;
+ showModal(`<h2>تعديل دفعة الخارج — ${esc(o.customer)}</h2>
+ <p class="sub">الجاهز عندك دلوقتي: <b>${fmt(ready(o))}</b> • فاضل للعميل: <b>${fmt(Math.max(0,o.qty-delivered(o)))}</b>${d.enteredBy?" • سجلها: "+esc(d.enteredBy):""}</p>
+ <label>التاريخ</label><input type="date" id="ed-date" value="${d.date}">
+ <label>كمية الدفعة</label><input type="number" id="ed-qty" min="1" inputmode="numeric" value="${d.qty}">
+ <label>ملاحظة (اختياري)</label><input id="ed-note" value="${esc(d.note||"")}" placeholder="مثال: استلمها العميل">
+ <div class="row"><button class="btn" onclick="saveEditDelivery('${oid}','${did}')">حفظ التعديل</button><button class="btn alt" onclick="closeModal()">إلغاء</button></div>`)}
+function saveEditDelivery(oid,did){
+ if(!canDelivery())return toast("تسجيل الخارج مقفول من المدير");
+ const o=findOrder(oid),d=o&&o.deliveries.find(x=>x.id===did&&!x.deleted&&!x.hidden);
+ if(!d)return;
+ const q=+$("#ed-qty").value,date=$("#ed-date").value||d.date;
+ if(!q||q<=0)return toast("اكتب كمية صحيحة");
+ if(q>ready(o)+ +d.qty)return toast("الكمية أكبر من الجاهز عندك ("+fmt(ready(o)+ +d.qty)+")");
+ d.qty=q;d.date=date;d.note=$("#ed-note").value.trim();
+ d.editedBy=actorName();d.updatedAt=Date.now();
+ let msg="اتعدلت دفعة الخارج";
+ if(o.status==="active"&&delivered(o)>=o.qty){o.status="archived";openOrderId=null;o.closedAt=today();o.closedAtTs=Date.now();o.closeReason="اكتمل الخارج";o.metaUpdatedAt=Math.max(Date.now(),(o.metaUpdatedAt||0)+1);msg="الخارج كمل المطلوب، الأوردر اتقفل وراح الأرشيف 🎉"}
+ else if(reopenIfDeliveryIncomplete(o))msg="اتعدلت دفعة الخارج، والأوردر رجع للشغالة والكمية رجعت في الرصيد"
+ save();closeModal();render();toast(msg)}
+// حذف دفعة الخارج اختيارين في الحساب (طلب بوب 31/12):
+// ١) أحذف الكمية وما تتحسبش على الحساب: كأن الخارج ما حصلش،
+//    الكمية ترجع في الرصيد (جاهز عندك وفاضل العميل يزيدوا بيها)،
+//    ولو الأوردر كان اتقفل بسببها يرجع شغال.
+// ٢) أحذف الكمية وتتحسب على الحساب: السطر يتمسح من العرض بس،
+//    والكمية تفضل محسوبة في الخارج والرصيد ما يرجعش.
+// الاتنين بيتزامنوا سجل سجل، والمحذوف/المخفي ما يرجعش من جهاز تاني.
+function deleteDelivery(oid,did){
+ if(!canDelivery())return toast("تسجيل الخارج مقفول من المدير");
+ const o=findOrder(oid),d=o&&o.deliveries.find(x=>x.id===did&&!x.deleted&&!x.hidden);
+ if(!d)return;
+ showModal(`<h2>حذف دفعة الخارج؟</h2>
+ <p>${d.date} — <b>${fmt(d.qty)}</b>${d.note?" — "+esc(d.note):""}</p>
+ <p class="sub">اختار الكمية دي تتحسب على الحساب ولا لأ:</p>
+ <div class="row"><button class="btn danger" onclick="deleteDeliveryChoice('${oid}','${did}','uncounted')">أحذف الكمية وما تتحسبش على الحساب</button></div>
+ <p class="sub">الكمية هترجع في الرصيد: الجاهز عندك وفاضل العميل هيزيدوا بـ<b>${fmt(d.qty)}</b>، كأن الخارج ما حصلش.${o.status==="archived"?" والأوردر هيرجع للشغالة.":""}</p>
+ <div class="row"><button class="btn warn" onclick="deleteDeliveryChoice('${oid}','${did}','counted')">أحذف الكمية وتتحسب على الحساب</button></div>
+ <p class="sub">السطر هيتمسح من العرض بس، والكمية هتفضل محسوبة في الخارج والرصيد هيفضل زي ما هو.</p>
+ <div class="row"><button class="btn alt" onclick="closeModal()">تراجع</button></div>`)}
+function deleteDeliveryChoice(oid,did,mode){
+ if(!canDelivery())return toast("تسجيل الخارج مقفول من المدير");
+ const o=findOrder(oid),d=o&&o.deliveries.find(x=>x.id===did&&!x.deleted&&!x.hidden);
+ if(!d)return;
+ d.updatedAt=Date.now();d.deletedBy=actorName();
+ if(mode==="counted"){d.hidden=true;d.counted=true}
+ else{d.deleted=true;d.deletedAt=Date.now()}
+ const back=mode!=="counted"&&reopenIfDeliveryIncomplete(o);
+ closeModal();save();render();
+ toast(mode==="counted"
+  ?"اتحذف سطر الخارج من العرض، والكمية لسه محسوبة على الحساب"
+  :back?"اتحذفت دفعة الخارج وما اتحسبتش، الكمية رجعت في الرصيد والأوردر رجع للشغالة"
+  :"اتحذفت دفعة الخارج وما اتحسبتش، الكمية رجعت في الرصيد")}
+function closeOrderAsk(id){if(ROLE!=="manager")return;
+ // قبل عرض أرقام الإقفال: أي لوط مكرر يتشال من الحساب، وإقفال
+ // وصل نصه يتصلح مقفول، فالمجموع ما يبقاش 280,000 بدل 140,000.
+ const beforeClose=JSON.stringify(S);S=normalizeData(S);
+ if(JSON.stringify(S)!==beforeClose)save();
+ const o=findOrder(id);
+ if(!o||o.status!=="active"){render();return}
+ const existing=S.warehouse.filter(w=>w.orderId===o.id&&!w.deleted&&+w.qty>0);
+ const buckets=existing.length?existing.map(w=>[w.state,+w.qty])
+  :[["waitPress",waitPress(o)],["waitInject",waitInject(o)],["ready",ready(o)]].filter(b=>b[1]>0);
+ const total=buckets.reduce((a,b)=>a+b[1],0);
+ const lines=buckets.length?buckets.map(b=>`${stateName[b[0]]}: <b>${fmt(b[1])}</b>`).join("<br>"):"مفيش باقي على الأرض.";
+ ask("إقفال الأوردر — "+esc(o.customer),
+ `<p>اتسلم للعميل: <b>${fmt(delivered(o))}</b> من <b>${fmt(o.qty)}</b></p><p>الباقي على الأرض هيتحول للمخزن بحالته:</p><p>${lines}</p><p>الإجمالي اللي هيتحول: <b>${fmt(total)}</b></p>`,
+ "إقفال وتحويل للمخزن",()=>{
+   S=normalizeData(S);
+   const cur=findOrder(id);
+   if(!cur||cur.status!=="active"){render();return}
+   const now=Date.now();
+   const lots=S.warehouse.filter(w=>w.orderId===cur.id&&!w.deleted&&+w.qty>0);
+   let moved=0;
+   if(lots.length){ // لوط اتعمل قبل كده: نقفل بس، من غير لوط مكرر
+     cur.transferIds=[...new Set([...(cur.transferIds||[]),
+      ...lots.map(w=>w.id)])];
+     moved=lots.reduce((a,w)=>a+(+w.qty||0),0);
+     cur.transferred=Math.max(cur.transferred||0,moved);
+   }else{
+     const fresh=[["waitPress",waitPress(cur)],["waitInject",waitInject(cur)],
+      ["ready",ready(cur)]].filter(b=>b[1]>0);
+     cur.transferIds=[];cur.dedupedTransferIds=[];
+     delete cur.dedupedTransferred;
+     fresh.forEach(([st,q])=>{
+       const w={state:st,qty:q,date:today(),
+       source:cur.customer,orderId:cur.id,createdAt:now,updatedAt:now,
+       closeEpoch:cur.closeEpoch||0,
+       itemType:cur.itemType,product:cur.product,length:cur.length,
+       cableType:cur.cableType,strands:cur.strands,
+       diameter:cur.diameter||"",shape:cur.shape,material:cur.material,
+       color:cur.color,plugType:cur.plugType};
+       w.transferKey=warehouseLotKey(w);
+       w.id=lotTransferId(cur,st,q);
+       const old=S.warehouse.find(x=>x.id===w.id);
+       if(old&&old.orderId===cur.id&&old.state===st){
+        // نفس معرّف الإقفال موجود محذوف من دورة قديمة: يتحيي
+        // في مكانه بدل سجلين بنفس المعرّف أو لوط مكرر.
+        Object.assign(old,w,{deleted:false,revivedAt:now});
+        delete old.deletedAt;delete old.duplicateOf;delete old.dedupedAt;
+        cur.transferIds.push(old.id);
+       }else{
+        if(old)w.id=w.id+"-"+uid();
+        S.warehouse.push(w);cur.transferIds.push(w.id)}});
+     moved=fresh.reduce((a,b)=>a+b[1],0);
+     cur.transferred=moved;
+   }
+   cur.status="archived";openOrderId=null;cur.closedAt=today();
+   cur.closedAtTs=now;cur.closeReason="إقفال يدوي";
+   cur.metaUpdatedAt=Math.max(now,(cur.metaUpdatedAt||0)+1);
+   save();render();toast(moved?"اتقفل الأوردر والباقي اتحول للمخزن":"اتقفل الأوردر وراح الأرشيف")})}
+function reopenOrder(id){if(ROLE!=="manager")return;const o=findOrder(id);
+ if(!o||o.status!=="archived")return;
+ ask("إرجاع الأوردر للشغالة؟",`<p>أوردر ${esc(o.customer)} هيرجع شغال.${o.transferred?" الكمية اللي اتحولت للمخزن منه هتتشال من المخزن وترجع على الأرض في الأوردر.":""}</p>`,"إرجاع",()=>{
+  const cur=findOrder(id);
+  if(!cur||cur.status!=="archived")return;
+  const now=Date.now();
+  (cur.transferIds||[]).forEach(wid=>{const w=S.warehouse.find(x=>x.id===wid);if(w){w.deleted=true;w.deletedAt=now;w.updatedAt=now}});
+  S.warehouse.forEach(w=>{if(w.orderId===cur.id&&!w.deleted){
+   w.deleted=true;w.deletedAt=now;w.updatedAt=now}});
+  cur.transferIds=[];cur.transferred=0;cur.status="active";openOrderId=null;
+  cur.closeEpoch=(Number(cur.closeEpoch)||0)+1;
+  cur.dedupedTransferIds=[];delete cur.dedupedTransferred;
+  delete cur.closedAt;delete cur.closeReason;delete cur.closedAtTs;
+  cur.reopenedAt=now;
+  cur.metaUpdatedAt=Math.max(now,(cur.metaUpdatedAt||0)+1);
+  save();render();toast("الأوردر رجع للشغالة")})}
+function startZeroAsk(){ask("ابدأ من الصفر؟","<p>هيتمسح الـ3 أوردرات التجريبية بس، وأي شغل حقيقي دخلته هيفضل زي ما هو.</p>","مسح التجريبي",()=>{
+ const trialIds=S.orders.filter(o=>o.trial&&!o.deleted).map(o=>o.id);
+ S.orders.forEach(o=>{if(o.trial){o.deleted=true;o.deletedAt=Date.now()}});
+ S.warehouse.forEach(w=>{if(trialIds.includes(w.orderId)){w.deleted=true;w.deletedAt=Date.now()}});
+ save();render();toast("اتمسح التجريبي، ابدأ بشغلك الحقيقي")},true)}
+function exportJSON(){const copy=cloneData(S);delete copy.auth;const blob=new Blob([JSON.stringify(copy,null,2)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+ a.download="cables-backup-"+today()+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast("نزلت النسخة الاحتياطية")}
+function importJSON(input){const f=input.files[0];if(!f)return;
+ f.text().then(t=>{try{const d=JSON.parse(t);if(!Array.isArray(d.orders))throw 0;
+  ask("استيراد النسخة؟","<p>البيانات الحالية هتتبدل باللي في الملف وتتزامن على السيرفر. كلمات السر مش هتتغير.</p>","استيراد",()=>{
+   d.orders.forEach(o=>{delete o.baseStages;delete o.metaUpdatedAt});S=normalizeData({orders:d.orders,warehouse:Array.isArray(d.warehouse)?d.warehouse:[],settings:d.settings||S.settings,auth:S.auth});S.orders.forEach(o=>{if(o.diameter===undefined)o.diameter=""});S.warehouse.forEach(w=>{if(w.diameter===undefined)w.diameter=""});
+   if(S.auth&&S.auth.supervisors){const ids=new Set(S.auth.supervisors.map(x=>x.id));
+    const kept=S.settings.supervisors.filter(x=>ids.has(x.id));
+    if(kept.length)S.settings.supervisors=kept}
+   openOrderId=null;openDailyId=null;save();render();toast("اتستوردت النسخة")},true);
+ }catch(e){toast("الملف ده مش نسخة صحيحة")}})}
+const opts=(arr,sel)=>arr.map(v=>`<option ${v===sel?"selected":""}>${v}</option>`).join("");
+const ITEM_OPTS=["كابل بالفيشة","كابل كومترة","وصلة لمبة"];
+const CABLE_OPTS=["2x.5","2x.75","3x.75","3x1","2x.26","إضافة صنف جديد"];
+const DIAMETER_OPTS=["0.16","0.20","0.24","قطر تاني"];
+const MATERIAL_OPTS=["نحاس","ألومنيوم","حديد مقصدر","حاجة تانية"];
+const COLOR_OPTS=["أسود","أبيض","أحمر","أزرق","أخضر","أصفر","رمادي","بني","برتقالي","شفاف","لون تاني"];
+const PLUG_OPTS=["فراشه","ثلاثى مفرغه","عادى مسمط","حاجة تانية"];
+function customField(id,label,arr,customLabel){
+ const options=arr.map((v,i)=>i===arr.length-1
+  ?`<option value="__custom__">${v}</option>`:`<option>${v}</option>`).join("");
+ return `<label>${label}</label><select id="${id}" onchange="toggleCustom('${id}');checkStoreMatch()">${options}</select>
+ <input id="${id}-custom" placeholder="اكتبها بإيدك" hidden style="margin-top:8px" oninput="checkStoreMatch()">`}
+function toggleCustom(id){const s=$("#"+id),c=$("#"+id+"-custom");
+ const isCustom=s.value==="__custom__";c.hidden=!isCustom;if(isCustom)c.focus()}
+function fieldVal(id){const s=$("#"+id);if(!s)return"";
+ return s.value==="__custom__"?($("#"+id+"-custom").value.trim()):s.value}
+// خانات التعديل: نفس قوائم الأوردر الجديد بس بالقيمة الحالية مختارة،
+// والقيمة المكتوبة بايده قبل كده ترجع في خانة الكتابة زي ما هي،
+// والفاضي يفضل فاضي (مش مكتوب) ما يتخترعلوش قيمة.
+function editField(id,label,arr,value){
+ const vals=arr.slice(0,-1),customLabel=arr[arr.length-1];
+ const v=value==null?"":String(value);
+ const isCustom=v!==""&&!vals.includes(v);
+ return `<label>${label}</label><select id="${id}" onchange="toggleCustom('${id}')">
+ <option value="" ${v===""?"selected":""}>مش مكتوب</option>
+ ${vals.map(x=>`<option value="${esc(x)}" ${x===v?"selected":""}>${esc(x)}</option>`).join("")}
+ <option value="__custom__" ${isCustom?"selected":""}>${customLabel}</option></select>
+ <input id="${id}-custom" placeholder="اكتبها بإيدك" value="${isCustom?esc(v):""}" ${isCustom?"":"hidden"} style="margin-top:8px">`}
+function plainField(id,label,vals,value,onchange){
+ const v=value==null?"":String(value);
+ const all=vals.includes(v)||v===""?vals:[v,...vals];
+ return `<label>${label}</label><select id="${id}"${onchange?` onchange="${onchange}"`:""}>
+ ${v===""?'<option value="" selected>مش مكتوب</option>':""}
+ ${all.map(x=>`<option value="${esc(x)}" ${x===v?"selected":""}>${esc(x)}</option>`).join("")}</select>`}
+function editItemChanged(prefix){
+ const lamp=$("#"+prefix+"-item").value==="وصلة لمبة";
+ const wrap=$("#"+prefix+"-plug-wrap");
+ if(wrap)wrap.style.display=lamp?"none":""}
+// مواصفات كاملة مشتركة بين تعديل الأوردر وتعديل صنف المخزن.
+function specFieldsHtml(prefix,x){
+ return `${plainField(prefix+"-item","النوع",ITEM_OPTS,x.itemType,`editItemChanged('${prefix}')`)}
+ ${editField(prefix+"-cable","نوع الكابل",CABLE_OPTS,x.cableType)}
+ <label>عدد الشعر</label><input id="${prefix}-strands" placeholder="مثال: 24" value="${esc(x.strands||"")}">
+ ${editField(prefix+"-diameter","قطر الشعر",DIAMETER_OPTS,x.diameter)}
+ ${plainField(prefix+"-shape","مدور / مبطط",["مدور","مبطط"],x.shape)}
+ ${editField(prefix+"-material","خامة السلك",MATERIAL_OPTS,x.material)}
+ ${editField(prefix+"-color","اللون",COLOR_OPTS,x.color)}
+ <div id="${prefix}-plug-wrap" ${x.itemType==="وصلة لمبة"?'style="display:none"':""}>${editField(prefix+"-plug","نوع الفيشة",PLUG_OPTS,x.plugType)}</div>`}
+function readSpecFields(prefix){
+ const itemType=$("#"+prefix+"-item").value;
+ return{itemType,cableType:fieldVal(prefix+"-cable"),
+  strands:$("#"+prefix+"-strands").value.trim(),
+  diameter:fieldVal(prefix+"-diameter"),shape:$("#"+prefix+"-shape").value,
+  material:fieldVal(prefix+"-material"),color:fieldVal(prefix+"-color"),
+  plugType:itemType==="وصلة لمبة"?"":fieldVal(prefix+"-plug")}}
+// خانة العامل: قايمة منسدلة بأسماء العمال المسجلين في الإعدادات،
+// وآخر اختيار كتابة اسم جديد بايده لو مش موجود في القايمة.
+function workerField(id,selected){
+ const names=normalizeSettings(S.settings).workers.map(w=>w.name);
+ if(selected&&!names.includes(selected))names.unshift(selected);
+ return `<select id="${id}" onchange="toggleCustom('${id}')">
+ <option value="" ${selected?"":"selected"}>اختار العامل</option>
+ ${names.map(n=>`<option value="${esc(n)}" ${n===selected?"selected":""}>${esc(n)}</option>`).join("")}
+ <option value="__custom__">اسم جديد أكتبه بايدي</option></select>
+ <input id="${id}-custom" placeholder="اكتب اسم العامل" hidden style="margin-top:8px">`}
+function renderNew(){if(ROLE!=="manager")return;
+ $("#tab-new").innerHTML=`<div class="card"><h2>أوردر جديد</h2>
+ <label>اسم العميل</label><input id="n-customer" placeholder="مثال: أشرف سامي">
+ <label>الصنف</label><select id="n-item" onchange="itemChanged()">
+  <option>كابل بالفيشة</option><option>كابل كومترة</option><option>وصلة لمبة</option></select>
+ <label>المنتج</label><input id="n-product" placeholder="مثال: خلاط+استوبر">
+ <div class="grid2"><div><label>الطول (سم)</label><input id="n-length" type="number" step="any" min="0" inputmode="decimal" oninput="checkStoreMatch()"></div>
+ <div><label>الكمية المطلوبة</label><input id="n-qty" type="number" min="1" inputmode="numeric"></div></div>
+ <div class="grid2"><div><label>رقم المكنة</label><select id="n-machine"><option>1</option><option>2</option><option>3</option></select></div>
+ <div><label>رقم برنامج المكنة</label><input id="n-prog" type="number" min="1" max="50" inputmode="numeric" placeholder="1 - 50"></div></div>
+ <div id="store-alert"></div>
+ <details><summary>مواصفات إضافية (نوع الكابل، عدد الشعر وقطره، الخامة، اللون، الفيشة)</summary>
+ ${customField("n-cable","نوع الكابل",CABLE_OPTS)}
+ <label>عدد الشعر</label><input id="n-strands" placeholder="مثال: 24" oninput="checkStoreMatch()">
+ ${customField("n-diameter","قطر الشعر",DIAMETER_OPTS)}
+ <label>مدور / مبطط</label><select id="n-shape" onchange="checkStoreMatch()"><option>مدور</option><option>مبطط</option></select>
+ ${customField("n-material","خامة السلك",MATERIAL_OPTS)}
+ ${customField("n-color","اللون",COLOR_OPTS)}
+ <div id="plug-wrap">${customField("n-plug","نوع الفيشة",PLUG_OPTS)}</div>
+ </details>
+ <label>ملاحظات</label><textarea id="n-notes" rows="2"></textarea>
+ <div class="row"><button class="btn" onclick="createOrder()">فتح الأوردر</button></div></div>`;
+ checkStoreMatch();
+}
+function itemChanged(){const lamp=$("#n-item").value==="وصلة لمبة";
+ $("#plug-wrap").style.display=lamp?"none":"";checkStoreMatch()}
+function formSpec(){return{itemType:$("#n-item").value,length:+$("#n-length").value||"",
+ cableType:fieldVal("n-cable"),strands:$("#n-strands").value.trim(),diameter:fieldVal("n-diameter"),shape:$("#n-shape").value,
+ material:fieldVal("n-material"),color:fieldVal("n-color"),
+ plugType:$("#n-item").value==="وصلة لمبة"?"":fieldVal("n-plug")}}
+// مواصفات المخزن مقابل المطلوب: المطابق تمامًا، والقريب اللي
+// اختلافه حاجة أو حاجتين بالكتير (عشان التنبيه ما يعملش دوشة).
+const SPEC_FIELDS=[["itemType","النوع"],["cableType","نوع الكابل"],
+ ["strands","عدد الشعر"],["diameter","قطر الشعر"],["length","الطول"],
+ ["shape","مدور/مبطط"],["material","الخامة"],["color","اللون"],
+ ["plugType","الفيشة"]];
+function specDiffs(w,s){
+ const out=[];
+ SPEC_FIELDS.forEach(([f,label])=>{
+  const a=w[f],b=s[f];
+  if(a===""||a==null||b===""||b==null)return;
+  if(String(a)!==String(b))out.push({field:f,label,
+   text:label+" "+a+" بدل "+b})});
+ return out}
+function matchesSpec(w,s){return specDiffs(w,s).length===0}
+function storeCandidates(spec){
+ const all=S.warehouse.filter(w=>w.qty>0&&!w.deleted)
+  .map(w=>({w,diffs:specDiffs(w,spec)}))
+  .filter(x=>x.diffs.length<=2)
+  .sort((a,b)=>a.diffs.length-b.diffs.length||b.w.qty-a.w.qty);
+ const exact=all.filter(x=>!x.diffs.length);
+ const near=all.filter(x=>x.diffs.length).slice(0,10);
+ return exact.concat(near)}
+function storeAlertHtml(cands,cls){
+ const item=({w,diffs})=>`<label>${diffs.length
+  ?"قريب: "+esc(diffs.map(d=>d.text).join("، "))
+  :"✅ مطابق تمامًا"} — ${stateName[w.state]} — موجود ${fmt(w.qty)}
+  <span class="sub">(من ${esc(w.source||"")} • ${w.date||""})</span>
+  <br><span class="sub">${esc(specText(w))}</span></label>
+ <input type="number" min="0" max="${w.qty}" inputmode="numeric" class="${cls}" data-id="${w.id}" placeholder="كمية السحب">`;
+ const exact=cands.filter(x=>!x.diffs.length),near=cands.filter(x=>x.diffs.length);
+ return (exact.length?`<div class="store-exact"><b>⚠️ موجود في المخزن بنفس المواصفات</b>
+  <br><span class="sub">اكتب كمية السحب، وسيبها فاضية لو مش هتسحب.</span>
+  ${exact.map(item).join("")}</div>`:"")
+ +(near.length?`<div class="store-near"><b>قريب من المطلوب في المخزن</b>
+  <br><span class="sub">الاختلاف مكتوب جنب كل صنف، اعرضه على العميل
+  ولو رضي بيه اسحبه وهيتسجل في الأوردر بمواصفاته المختلفة.</span>
+  ${near.map(item).join("")}</div>`:"")}
+function checkStoreMatch(){const keepWithdraw={};document.querySelectorAll(".withdraw").forEach(i=>{if(i.value)keepWithdraw[i.dataset.id]=i.value});const box=$("#store-alert");if(!box||!$("#n-item"))return;
+ const cands=storeCandidates(formSpec());
+ box.innerHTML=cands.length?`<div class="alert">${storeAlertHtml(cands,"withdraw")}</div>`:"";document.querySelectorAll(".withdraw").forEach(i=>{if(keepWithdraw[i.dataset.id])i.value=keepWithdraw[i.dataset.id]})}
+function createOrder(){
+ const customer=$("#n-customer").value.trim(),qty=+$("#n-qty").value;
+ if(!customer)return toast("اكتب اسم العميل");
+ if(!qty||qty<=0)return toast("اكتب الكمية المطلوبة");
+ const spec=formSpec();
+ const o={id:uid(),status:"active",trial:false,customer,product:$("#n-product").value.trim(),
+  qty,machine:+$("#n-machine").value,prog:$("#n-prog").value.trim(),
+  notes:$("#n-notes").value.trim(),stages:{cut:0,press:0,inject:0},prodLog:[],deliveries:[],
+  transferred:0,transferIds:[],createdAt:Date.now(),metaUpdatedAt:0,...spec};
+ // السحب من المخزن
+ let withdrew=0;
+ document.querySelectorAll(".withdraw").forEach(inp=>{
+  const q=+inp.value;if(!q||q<=0)return;
+  const w=S.warehouse.find(x=>x.id===inp.dataset.id);if(!w)return;
+  const take=Math.min(q,w.qty);w.qty-=take;withdrew+=take;applyWithdraw(o,w,take);
+ });
+ S.orders.unshift(o);openOrderId=null;save();switchTab("active");
+ toast(withdrew?`اتفتح الأوردر واتسحب ${fmt(withdrew)} من المخزن`:"اتفتح الأوردر")}
+// تعديل الأوردر بعد ما اتفتح (المدير بس): بياناته ومواصفاته كاملة،
+// والإنتاج والبيان والخارج المسجلين ما بيتلمسوش، والحسابات
+// (فاضل إنتاج / فاضل للعميل / باقي على الأرض) بتتحسب على الجديد.
+function editOrder(id){
+ if(ROLE!=="manager")return toast("تعديل الأوردر للمدير بس");
+ const o=findOrder(id);if(!o)return;
+ const machines=[1,2,3].includes(+o.machine)?[1,2,3]:[+o.machine||1,1,2,3];
+ showModal(`<h2>تعديل الأوردر</h2>
+ <p class="sub">الإنتاج والبيان والخارج المسجلين هيفضلوا زي ما هم، والحسابات هتتحدث على الكمية الجديدة.</p>
+ <label>اسم العميل</label><input id="eo-customer" value="${esc(o.customer)}">
+ <label>المنتج</label><input id="eo-product" value="${esc(o.product||"")}" placeholder="مثال: خلاط+استوبر">
+ ${specFieldsHtml("eo",o)}
+ <div class="grid2"><div><label>الطول (سم)</label><input id="eo-length" type="number" step="any" min="0" inputmode="decimal" value="${esc(o.length??"")}"></div>
+ <div><label>الكمية المطلوبة</label><input id="eo-qty" type="number" min="1" inputmode="numeric" value="${o.qty}"></div></div>
+ <div class="grid2"><div><label>رقم المكنة</label><select id="eo-machine">${machines.map(m=>`<option ${+o.machine===m?"selected":""}>${m}</option>`).join("")}</select></div>
+ <div><label>رقم برنامج المكنة</label><input id="eo-prog" type="number" min="1" max="50" inputmode="numeric" placeholder="1 - 50" value="${esc(o.prog||"")}"></div></div>
+ <label>ملاحظات</label><textarea id="eo-notes" rows="2">${esc(o.notes||"")}</textarea>
+ <div class="row"><button class="btn" onclick="saveEditOrder('${id}')">حفظ التعديل</button><button class="btn alt" onclick="closeModal()">إلغاء</button></div>`)}
+function saveEditOrder(id){
+ if(ROLE!=="manager")return toast("تعديل الأوردر للمدير بس");
+ const o=findOrder(id);if(!o)return;
+ const customer=$("#eo-customer").value.trim(),qty=+$("#eo-qty").value;
+ if(!customer)return toast("اكتب اسم العميل");
+ if(!qty||qty<=0)return toast("اكتب الكمية المطلوبة");
+ o.customer=customer;o.product=$("#eo-product").value.trim();
+ Object.assign(o,readSpecFields("eo"));
+ o.length=+$("#eo-length").value||"";o.qty=qty;
+ o.machine=+$("#eo-machine").value;o.prog=$("#eo-prog").value.trim();
+ o.notes=$("#eo-notes").value.trim();
+ save();closeModal();render();toast("اتعدل الأوردر")}
+function renderDaily(){
+ if(ROLE==="supervisor"&&!supervisorPerm("dailyEntry")){$("#tab-daily").innerHTML='<div class="card empty">إدخال البيان اليومي مقفول من المدير.</div>';return}
+ const active=S.orders.filter(o=>o.status==="active"&&!o.deleted);
+ if(openDailyId&&!active.some(o=>o.id===openDailyId))openDailyId=null;
+ if(!active.length){$("#tab-daily").innerHTML=`<div class="card empty">مفيش أوردرات شغالة.<br>${ROLE==="manager"?"افتح أوردر جديد الأول عشان تدخل بيانه.":"لما المدير يفتح أوردر هيظهر هنا عشان تدخل بيانه."}</div>`;return}
+ $("#tab-daily").innerHTML=active.map(o=>{
+  const open=openDailyId===o.id;
+  const head=`<button class="fold-btn" onclick="toggleDaily('${o.id}')"><span class="nm">${esc(o.customer)} — ${esc(o.product||o.itemType)}${o.trial?' <span class="tag">تجريبي</span>':""}</span><span class="chev">${open?"▲ طي":"▼ فتح"}</span></button>`;
+  if(!open)return `<div class="card fold" data-fold="daily" data-id="${o.id}" data-open="0">${head}</div>`;
+  const lines=[...o.prodLog].filter(p=>!p.deleted).sort((a,b)=>b.date.localeCompare(a.date));
+  // سطور البيان متجمعة باليوم في كروت مطوية، الأحدث فوق
+  const byDay={};lines.forEach(p=>{(byDay[p.date]=byDay[p.date]||[]).push(p)});
+  const canFix=ROLE!=="supervisor"||supervisorPerm("deleteDaily");
+  const dayCards=Object.keys(byDay).sort().reverse().map(date=>{
+   const dl=byDay[date],open=openDailyDay===o.id+"|"+date;
+   const tot={cut:0,press:0,inject:0};
+   dl.forEach(p=>{if(tot[p.stage]!==undefined)tot[p.stage]+=+p.qty||0});
+   const totText=["cut","press","inject"].filter(k=>tot[k])
+    .map(k=>stageName[k]+" "+fmt(tot[k])).join(" • ");
+   const rows=dl.map(p=>`<tr><td>${esc(p.worker)}${p.source?' <span class="tag">من المخزن</span>':""}${p.enteredBy?`<br><span class="sub">دخلها: ${esc(p.enteredBy)}</span>`:""}${p.storeDiff?`<br><span class="sub">بمواصفات مختلفة: ${esc(p.storeDiff)}</span>`:""}${p.editedBy?`<br><span class="sub">عدّلها: ${esc(p.editedBy)}</span>`:""}</td><td>${stageName[p.stage]}</td><td class="n">${fmt(p.qty)}</td><td class="act">${canFix?`<button class="btn small alt" onclick="editDaily('${o.id}','${p.id}')">تعديل</button> <button class="btn small danger" onclick="deleteDaily('${o.id}','${p.id}')">حذف</button>`:""}</td></tr>`).join("");
+   return `<div class="day-fold" data-fold="day" data-oid="${o.id}" data-date="${date}" data-open="${open?1:0}"><button class="day-btn" onclick="toggleDailyDay('${o.id}','${date}')"><span>${date} <span class="tot">${totText}</span></span><span class="chev">${open?"▲ طي":"▼ فتح"}</span></button>${open?`<div class="day-body"><table><tr><th>العامل</th><th>المرحلة</th><th class="n">الكمية</th><th></th></tr>${rows}</table></div>`:""}</div>`}).join("");
+  return `<div class="card fold open" data-fold="daily" data-id="${o.id}" data-open="1">${head}<div class="fold-body">
+  <div class="sub">${esc(o.itemType)} • مكنة ${o.machine} / برنامج ${esc(o.prog)}</div>
+  <label>التاريخ</label><input type="date" id="b-date" value="${today()}">
+  <label>المرحلة</label><div class="seg" id="b-stages"></div>
+  <label>اسم العامل</label>${workerField("b-worker","")}
+  <label>الكمية</label><input id="b-qty" type="number" min="1" inputmode="numeric" placeholder="مثال: 1000">
+  <div class="row"><button class="btn" onclick="addDaily()">تسجيل في البيان</button></div>
+  <h3>بيان الأوردر ده بالأيام</h3>
+  ${lines.length?dayCards:'<p class="sub">لسه مفيش بيان متسجل للأوردر ده.</p>'}
+  </div></div>`}).join("");
+ renderDailyStages();
+}
+function toggleDaily(id){openDailyId=openDailyId===id?null:id;openDailyDay=null;dailyStage="cut";renderDaily()}
+function toggleDailyDay(oid,date){const key=oid+"|"+date;
+ openDailyDay=openDailyDay===key?null:key;renderDaily()}
+function setDailyStage(k){dailyStage=k;renderDailyStages()}
+function renderDailyStages(){const box=$("#b-stages");if(!box||!openDailyId)return;
+ const o=findOrder(openDailyId);if(!o)return;
+ const stages=isLamp(o)?["cut"]:["cut","press","inject"];
+ if(!stages.includes(dailyStage))dailyStage="cut";
+ box.innerHTML=stages.map(k=>`<button class="${k===dailyStage?"on":""}" onclick="setDailyStage('${k}')">${stageName[k]}</button>`).join("")}
+function addDaily(){if(ROLE==="supervisor"&&!supervisorPerm("dailyEntry"))return toast("إدخال البيان اليومي مقفول من المدير");const o=findOrder(openDailyId);
+ const worker=fieldVal("b-worker"),q=+$("#b-qty").value,date=$("#b-date").value||today();
+ if(!o)return toast("افتح أوردر الأول");
+ if(!worker)return toast("اختار اسم العامل أو اكتبه");
+ if(!q||q<=0)return toast("اكتب الكمية");
+ o.stages[dailyStage]+=q;
+ o.prodLog.push({id:uid(),date,stage:dailyStage,worker,qty:q,enteredBy:actorName(),enteredById:ROLE==="supervisor"?CURRENT_SUP_ID:"manager",updatedAt:Date.now()});
+ // خانات التسجيل تفضى بعد كل تسجيلة، الاسم والكمية ما يفضلوش
+ ["b-worker","b-worker-custom","b-qty"].forEach(id=>{const el=$("#"+id);
+  if(el){el.value="";el.defaultValue=""}});
+ openDailyDay=o.id+"|"+date;
+ save();renderDaily();toast(`اتسجل ${fmt(q)} ${stageName[dailyStage]} بتاريخ ${date}`)}
+function deleteDaily(oid,pid){if(ROLE==="supervisor"&&!supervisorPerm("deleteDaily"))return toast("حذف وتعديل سطر البيان مقفول من المدير");const o=findOrder(oid),p=o&&o.prodLog.find(x=>x.id===pid&&!x.deleted);if(!p)return;
+ ask("حذف سطر البيان؟",`<p>انت عاوز تحذف الكمية فعلًا؟<br>${p.date} — ${stageName[p.stage]} — ${esc(p.worker)} — <b>${fmt(p.qty)}</b><br>الكمية هتتنقص من مرحلة ${stageName[p.stage]} في الأوردر، والرصيد هيتظبط على طول.</p>`,"تأكيد الحذف",()=>{
+  p.deleted=true;p.deletedAt=Date.now();p.updatedAt=Date.now();
+  recomputeStages(o);
+  save();render();toast("اتحذف سطر البيان والرصيد اتظبط")},true,"تراجع")}
+// تعديل سطر بيان اتسجل غلط: المرحلة والعامل والكمية والتاريخ،
+// ونفس صلاحية الحذف للمشرف. التصحيح بيترفع بالمزامنة سجل سجل.
+function editDaily(oid,pid){
+ if(ROLE==="supervisor"&&!supervisorPerm("deleteDaily"))return toast("حذف وتعديل سطر البيان مقفول من المدير");
+ const o=findOrder(oid),p=o&&o.prodLog.find(x=>x.id===pid&&!x.deleted);if(!p)return;
+ const stages=isLamp(o)?["cut"]:["cut","press","inject"];
+ showModal(`<h2>تعديل سطر البيان</h2>
+ <p class="sub">${esc(o.customer)} — ${esc(o.product||o.itemType)}${p.enteredBy?" • دخلها: "+esc(p.enteredBy):""}</p>
+ <label>التاريخ</label><input type="date" id="e-date" value="${p.date}">
+ <label>المرحلة</label><select id="e-stage">${stages.map(k=>`<option value="${k}" ${k===p.stage?"selected":""}>${stageName[k]}</option>`).join("")}</select>
+ <label>اسم العامل</label>${workerField("e-worker",p.worker)}
+ <label>الكمية</label><input type="number" id="e-qty" min="1" inputmode="numeric" value="${p.qty}">
+ <div class="row"><button class="btn" onclick="saveEditDaily('${oid}','${pid}')">حفظ التعديل</button><button class="btn alt" onclick="closeModal()">إلغاء</button></div>`)}
+function saveEditDaily(oid,pid){
+ if(ROLE==="supervisor"&&!supervisorPerm("deleteDaily"))return toast("حذف وتعديل سطر البيان مقفول من المدير");
+ const o=findOrder(oid),p=o&&o.prodLog.find(x=>x.id===pid&&!x.deleted);if(!p)return;
+ const worker=fieldVal("e-worker"),q=+$("#e-qty").value;
+ const date=$("#e-date").value||p.date,stage=$("#e-stage").value;
+ if(!worker)return toast("اختار اسم العامل أو اكتبه");
+ if(!q||q<=0)return toast("اكتب كمية صحيحة");
+ p.date=date;p.stage=stage;p.worker=worker;p.qty=q;
+ p.editedBy=actorName();p.updatedAt=Date.now();
+ recomputeStages(o);
+ openDailyDay=oid+"|"+date;
+ save();closeModal();render();toast("اتعدل سطر البيان")}
+function renderStore(){
+ if(!canStore()){$("#tab-store").innerHTML="";return}
+ const list=S.warehouse.filter(w=>w.qty>0&&!w.deleted);
+ $("#tab-store").innerHTML=list.length?list.map(w=>`<div class="card">
+ <h2>${esc(w.product||w.itemType)} <span class="tag ${w.state==="ready"?"ready":"wait"}">${stateName[w.state]}</span></h2>
+ <div class="spec">${esc(specText(w))}</div>
+ <div class="nums" style="grid-template-columns:1fr 1fr"><div class="num"><span>الكمية في المخزن</span><b>${fmt(w.qty)}</b></div>
+ <div class="num"><span>المصدر / التاريخ</span><b style="font-size:15px;direction:rtl">${esc(w.source||"—")}<br>${w.date||""}</b></div></div>
+ <div class="row"><button class="btn alt" onclick="editStore('${w.id}')">تعديل الصنف</button>
+ <button class="btn danger" onclick="deleteStore('${w.id}')">حذف</button></div></div>`).join("")
+ :'<div class="card empty">المخزن فاضي.<br>لما تقفل أوردر العميل ما أخدش بقيته، الباقي على الأرض هيتحول هنا بحالته.</div>'}
+// تعديل صنف المخزن: مواصفاته وحالته وكميته، مش الكمية بس،
+// وبنفس صلاحية المخزن.
+function editStore(id){
+ if(!canStore())return toast("المخزن مقفول من المدير");
+ const w=S.warehouse.find(x=>x.id===id&&!x.deleted);if(!w)return;
+ showModal(`<h2>تعديل صنف المخزن</h2>
+ <p class="sub">المصدر: ${esc(w.source||"—")}${w.date?" • "+w.date:""}</p>
+ <label>المنتج</label><input id="es-product" value="${esc(w.product||"")}" placeholder="مثال: خلاط+استوبر">
+ ${specFieldsHtml("es",w)}
+ <div class="grid2"><div><label>الطول (سم)</label><input id="es-length" type="number" step="any" min="0" inputmode="decimal" value="${esc(w.length??"")}"></div>
+ <div><label>الكمية في المخزن</label><input id="es-qty" type="number" min="0" inputmode="numeric" value="${w.qty}"></div></div>
+ <label>الحالة</label><select id="es-state">${Object.keys(stateName).map(k=>`<option value="${k}" ${k===w.state?"selected":""}>${stateName[k]}</option>`).join("")}</select>
+ <div class="row"><button class="btn" onclick="saveEditStore('${id}')">حفظ التعديل</button><button class="btn alt" onclick="closeModal()">إلغاء</button></div>`)}
+function saveEditStore(id){
+ if(!canStore())return toast("المخزن مقفول من المدير");
+ const w=S.warehouse.find(x=>x.id===id&&!x.deleted);if(!w)return;
+ const q=+$("#es-qty").value;
+ if(isNaN(q)||q<0)return toast("اكتب كمية صحيحة");
+ w.product=$("#es-product").value.trim();
+ Object.assign(w,readSpecFields("es"));
+ w.length=+$("#es-length").value||"";w.qty=q;
+ w.state=w.itemType==="وصلة لمبة"?"ready":$("#es-state").value;
+ w.editedBy=actorName();w.updatedAt=Date.now();
+ save();closeModal();render();toast("اتعدل صنف المخزن")}
+function editStoreQty(id){if(!canStore())return toast("المخزن مقفول من المدير");const w=S.warehouse.find(x=>x.id===id),inp=$("#wq-"+id),q=inp?+inp.value:NaN;
+ if(!w)return;
+ if(isNaN(q)||q<0)return toast("اكتب كمية صحيحة");
+ ask("تعديل كمية المخزن؟",`<p>${esc(w.product||w.itemType)} (${stateName[w.state]})<br>من <b>${fmt(w.qty)}</b> إلى <b>${fmt(q)}</b></p>`,"حفظ التعديل",()=>{
+  w.qty=q;save();render();toast("اتعدلت الكمية")})}
+function deleteStore(id){if(!canStore())return toast("المخزن مقفول من المدير");const w=S.warehouse.find(x=>x.id===id);
+ ask("حذف من المخزن؟",`<p>${esc(w.product||w.itemType)} — ${stateName[w.state]} — <b>${fmt(w.qty)}</b></p>`,"حذف",()=>{
+  w.deleted=true;w.deletedAt=Date.now();save();render();toast("اتحذف من المخزن")},true)}
+function switchTab(t){if(!ROLE)return;
+ if(ROLE==="supervisor"&&!supervisorCanTab(t))return;
+ if(ROLE!=="manager"&&!["active","daily","store"].includes(t))return;
+ tab=t;activeSearch="";render();window.scrollTo(0,0)}
+// الطي من أي حتة، من غير ما يطلع للسهم: دوس على الكارت المطوي في أي
+// مكان منه يفتح، ودوس في أي حتة فاضية جوه الكارت المفتوح أو بره خالص
+// يقفل. الكارت اللي جوه كارت (سجل الإنتاج / يوم البيان) بيفتح ويقفل
+// لوحده. الضغط على خانة أو زرار أو قائمة أو عنوان خانة ما يقفلش حاجة.
+function closeOpenCardOnEmptyTap(e){
+ if($("#modal").classList.contains("open"))return;
+ const t=e.target;
+ if(!t||!t.closest)return;
+ if(t.closest("button,input,select,textarea,label,a,summary,.seg,.modal,.toast"))return;
+ const fold=t.closest("[data-fold]");
+ if(fold){
+  const kind=fold.dataset.fold;
+  if(kind==="prod")toggleProdLog(fold.dataset.id);
+  else if(kind==="del")toggleDeliveryLog(fold.dataset.id);
+  else if(kind==="day")toggleDailyDay(fold.dataset.oid,fold.dataset.date);
+  else if(kind==="daily")toggleDaily(fold.dataset.id);
+  else if(kind==="order"){
+   // دوسة فاضية جوه الكارت وسجل داخلي مفتوح: اقفل اللي جوه الأول
+   if(openDeliveryLogId===fold.dataset.id){openDeliveryLogId=null;renderActive();renderArchive()}
+   else if(openProdLogId===fold.dataset.id){openProdLogId=null;renderActive();renderArchive()}
+   else toggleOrder(fold.dataset.id);
+  }
+  return;
+ }
+ // بره أي كارت مطوي خالص: اقفل اللي جوه الأول، وبعدين الكارت نفسه
+ if(tab==="daily"){
+  if(openDailyDay){openDailyDay=null;renderDaily();return}
+  if(openDailyId){openDailyId=null;renderDaily()}
+ }else if(tab==="active"||tab==="archive"){
+  if(openDeliveryLogId){openDeliveryLogId=null;renderActive();renderArchive();return}
+  if(openProdLogId){openProdLogId=null;renderActive();renderArchive();return}
+  if(openOrderId){openOrderId=null;renderActive();renderArchive()}
+ }
+}
+document.addEventListener("click",closeOpenCardOnEmptyTap);
+function render(){applySettingsUI();
+ const tabs=["active","new","daily","store","archive","settings"];
+ if(!ROLE){tabs.forEach(k=>$("#tab-"+k).hidden=true);return}
+ renderActive();renderDaily();renderStore();
+ if(ROLE==="manager"){renderNew();renderArchive();renderSettings()}
+ tabs.forEach(k=>$("#tab-"+k).hidden=k!==tab)}
+/*SYNC-CORE-START*/
+// مزامنة على مستوى السجل الواحد: كل سطر بيان / دفعة خارج / أوردر /
+// صنف مخزن / إعدادات سجل مستقل على السيرفر، فتسجيل المشرف والمدير
+// في نفس اللحظة ما بيكتبش فوق بعضه ولا بيضيّع أي سطر.
+// شكل السيرفر: cables/{orders:{id:{meta,prodLog:{lid},deliveries:{did}}},
+//   warehouse:{id}, settings, auth}
+// مراحل الأوردر بتتحسب من سطور البيان (+ أساس قديم baseStages لو موجود)،
+// فمفيش عدّاد مراحل يتعارض بين جهازين.
+function cloneData(d){return JSON.parse(JSON.stringify(d))}
+let CURRENT_SUP_ID=null; // المشرف اللي داخل دلوقتي (لو الدور مشرف)
+// المخزن والخارج صلاحيات جديدة (31/12): افتراضيها مقفولة لحد ما
+// المدير يفتحها للمشرف من الإعدادات، عشان المشرفين الحاليين ما
+// يظهرلهمش حاجة جديدة فجأة.
+function normalizePerms(p){p=p||{};return{dailyEntry:p.dailyEntry!==false,
+ viewActive:p.viewActive!==false,deleteDaily:p.deleteDaily!==false,
+ store:p.store===true,delivery:p.delivery===true}}
+function defaultSettings(){return{supervisorName:"سارة",
+ permissions:normalizePerms(null),
+ supervisors:[{id:"sup-main",name:"سارة",permissions:normalizePerms(null)}],
+ workers:[],updatedAt:0}}
+// الإعدادات: مشرفين متعددين + عمال. الشكل القديم (مشرف واحد:
+// supervisorName/permissions) بيتحول تلقائيًا لأول مشرف، ويفضل
+// مكتوب جنب الجديد عشان أي جهاز لسه على نسخة قديمة يفضل شغال.
+function normalizeSettings(s){
+ s=s||{};
+ let sups=(Array.isArray(s.supervisors)?s.supervisors:[])
+  .filter(x=>x&&x.id&&String(x.name||"").trim())
+  .map(x=>({id:String(x.id),name:String(x.name).trim(),
+   permissions:normalizePerms(x.permissions)}));
+ const legacyName=typeof s.supervisorName==="string"?s.supervisorName.trim():"";
+ if(!sups.length)sups=[{id:"sup-main",name:legacyName||"سارة",
+  permissions:normalizePerms(s.permissions)}];
+ else{ // تعديل جاي من نسخة قديمة بيخص أول مشرف
+  if(legacyName&&legacyName!==sups[0].name)sups[0].name=legacyName;
+  if(s.permissions)sups[0].permissions=normalizePerms(s.permissions);
+ }
+ const seen=new Set(),workers=[];
+ (Array.isArray(s.workers)?s.workers:[]).forEach(w=>{
+  const name=String((w&&w.name)||w||"").trim();
+  if(!name||seen.has(name))return;seen.add(name);
+  workers.push({id:String((w&&w.id)||("worker-"+name)),name})});
+ return{supervisorName:sups[0].name,permissions:sups[0].permissions,
+  supervisors:sups,workers,updatedAt:Number(s.updatedAt)||0};
+}
+function supervisorList(){try{return normalizeSettings(S&&S.settings).supervisors}
+ catch(e){return defaultSettings().supervisors}}
+function currentSupervisor(){
+ const list=supervisorList();
+ return list.find(x=>x.id===CURRENT_SUP_ID)||list[0]||null}
+function supervisorName(){
+ const cur=ROLE==="supervisor"?currentSupervisor():supervisorList()[0];
+ return cur?cur.name:"سارة"}
+function actorName(){return ROLE==="manager"?"المدير":supervisorName()}
+function supervisorPerm(key){
+ try{const cur=currentSupervisor();if(!cur)return key!=="store"&&key!=="delivery";
+  if(key==="store"||key==="delivery")return cur.permissions[key]===true;
+  return cur.permissions[key]!==false}catch(e){return key!=="store"&&key!=="delivery"}}
+function supervisorCanTab(t){
+ if(t==="daily")return supervisorPerm("dailyEntry");
+ if(t==="active")return supervisorPerm("viewActive");
+ if(t==="store")return supervisorPerm("store");
+ return false;
+}
+// المدير يقدر على كل حاجة؛ المشرف على قد صلاحياته بس.
+function canStore(){return ROLE==="manager"||
+ (ROLE==="supervisor"&&supervisorPerm("store"))}
+function canDelivery(){return ROLE==="manager"||
+ (ROLE==="supervisor"&&supervisorPerm("delivery"))}
+function firstSupervisorTab(){
+ if(supervisorPerm("dailyEntry"))return"daily";
+ if(supervisorPerm("viewActive"))return"active";
+ if(supervisorPerm("store"))return"store";
+ return"active"}
+function logSums(o){const s={cut:0,press:0,inject:0};
+ (o.prodLog||[]).forEach(p=>{if(!p.deleted&&s[p.stage]!==undefined)s[p.stage]+=+p.qty||0});
+ return s}
+function recomputeStages(o){
+ const sums=logSums(o),b=o.baseStages||{cut:0,press:0,inject:0};
+ o.stages={cut:(b.cut||0)+sums.cut,press:(b.press||0)+sums.press,
+  inject:(b.inject||0)+sums.inject};
+ return o}
+function normalizeOrder(o){
+ if(o.diameter===undefined)o.diameter="";
+ if(!Array.isArray(o.prodLog))o.prodLog=[];
+ if(!Array.isArray(o.deliveries))o.deliveries=[];
+ if(!Array.isArray(o.transferIds))o.transferIds=[];
+ if(!Array.isArray(o.dedupedTransferIds))o.dedupedTransferIds=[];
+ o.closeEpoch=Number(o.closeEpoch)||0;
+ if(o.dedupedTransferred!==undefined)
+  o.dedupedTransferred=Number(o.dedupedTransferred)||0;
+ if(!o.baseStages){ // بيانات قديمة: الفرق بين العدّاد والسطور أساس ثابت
+  const sums=logSums(o),st=o.stages||{cut:0,press:0,inject:0};
+  o.baseStages={cut:Math.max(0,(st.cut||0)-sums.cut),
+   press:Math.max(0,(st.press||0)-sums.press),
+   inject:Math.max(0,(st.inject||0)-sums.inject)}}
+ o.metaUpdatedAt=Number(o.metaUpdatedAt)||0;
+ // إصلاح قراءة لبيانات موجودة: أوردر اتأرشف عشان الخارج كمّل،
+ // وبعدين دفعة اتحذفت (المحذوف ما بيتحسبش) فالخارج بقى ناقص
+ // عن المطلوب — يرجع شغال والكمية ترجع في الرصيد، من غير ما
+ // نغير أي دفعة نفسها. الإقفال اليدوي ما بيتلعبش فيه.
+ const delSum=o.deliveries.filter(d=>!d.deleted)
+  .reduce((a,d)=>a+(+d.qty||0),0);
+ if(o.status==="archived"&&o.closeReason==="اكتمل الخارج"&&delSum<o.qty){
+  o.status="active";delete o.closedAt;delete o.closeReason}
+ return recomputeStages(o)}
+// كلمات سر المشرفين: بصمة لكل مشرف بالـ id. الشكل القديم
+// (supervisorSalt/supervisorHash) بيتحول لأول مشرف ويفضل مكتوب
+// جنب الجديد لنفس سبب الإعدادات.
+function normalizeAuth(a){
+ if(!a||!a.managerHash)return null;
+ let sups=(Array.isArray(a.supervisors)?a.supervisors:[])
+  .filter(x=>x&&x.id&&x.hash)
+  .map(x=>({id:String(x.id),salt:x.salt||"",hash:x.hash}));
+ if(a.supervisorHash){
+  const main=sups.find(x=>x.id==="sup-main");
+  if(!sups.length)sups=[{id:"sup-main",salt:a.supervisorSalt||"",
+   hash:a.supervisorHash}];
+  else if(main&&main.hash!==a.supervisorHash){
+   main.salt=a.supervisorSalt||"";main.hash=a.supervisorHash}
+ }
+ const first=sups[0];
+ return{managerSalt:a.managerSalt||"",managerHash:a.managerHash,
+  supervisorSalt:first?first.salt:(a.supervisorSalt||""),
+  supervisorHash:first?first.hash:(a.supervisorHash||""),
+  supervisors:sups,updatedAt:Number(a.updatedAt)||0};
+}
+// بصمة لوط المخزن: نفس الأوردر والحالة والكمية والمواصفات كلها.
+// اختلاف أي مواصفة أو كمية أو حالة يعني لوط حقيقي مختلف ما يتلعبش فيه.
+const LOT_SPEC_FIELDS=["itemType","product","length","cableType","strands",
+ "diameter","shape","material","color","plugType"];
+function warehouseLotKey(w){return JSON.stringify([w.orderId||"",w.state||"",
+ Number(w.qty)||0,...LOT_SPEC_FIELDS.map(f=>String(w[f]??""))])}
+// معرّف ثابت لإقفال نفس الأوردر في نفس دورة الإقفال: إقفالين متزامنين
+// من جهازين بنفس الكمية والمواصفات يعملوا نفس السجل، مش لوطين.
+// الإرجاع للشغالة بيزود closeEpoch فالإقفال اللي بعده له معرّف جديد.
+function lotTransferId(o,state,qty){
+ const key=JSON.stringify([o.id,Number(o.closeEpoch)||0,state,
+  Number(qty)||0,...LOT_SPEC_FIELDS.map(f=>String(o[f]??""))]);
+ let h=2166136261;
+ for(let i=0;i<key.length;i++){h^=key.charCodeAt(i);
+  h=Math.imul(h,16777619)}
+ return "lot-"+o.id+"-"+state+"-"+(h>>>0).toString(36)}
+function lotRecordTime(w){return Math.max(Number(w.createdAt)||0,
+ Number(w.updatedAt)||0,Number(w.deletedAt)||0)}
+// إصلاح تكرار لوط المخزن (31/12): لوطين حيين بنفس البصمة من نفس
+// الأوردر (140,000 جاهز من أوردر أشرف سامى ظهر مرتين على السيرفر)
+// يتعرض ويتحسب منهم الأقدم بس، والمكرر يبقى سجل محذوف duplicateOf
+// بيترفع للمزامنة بدل ما يتمسح، فمفيش بيانات بتضيع. transferred
+// بيتصحح لو كان حاسب المكرر، وdedupedTransferred بيمنع نسخة قديمة
+// ترجع تزوده تاني من غير ما يمس زيادة حقيقية بلوط مختلف.
+function dedupeWarehouseLots(out){
+ const byId=new Map(),collapsed=[];
+ out.warehouse.forEach(w=>{
+  if(!w||!w.id){collapsed.push(w);return}
+  const old=byId.get(w.id);
+  if(!old){byId.set(w.id,w);collapsed.push(w);return}
+  const oldRevived=!old.deleted&&(Number(old.revivedAt)||0)>
+   Math.max(Number(w.deletedAt)||0,Number(w.updatedAt)||0);
+  const newRevived=!w.deleted&&(Number(w.revivedAt)||0)>
+   Math.max(Number(old.deletedAt)||0,Number(old.updatedAt)||0);
+  let keep=old;
+  if(w.deleted&&!old.deleted&&!oldRevived)keep=w;
+  else if(!w.deleted&&old.deleted&&newRevived)keep=w;
+  else if(!!w.deleted===!!old.deleted&&lotRecordTime(w)>lotRecordTime(old))
+   keep=w;
+  if(keep!==old){collapsed[collapsed.indexOf(old)]=keep;byId.set(w.id,keep)}});
+ out.warehouse=collapsed;
+ // دليل الحذف محفوظ في ميتا الأوردر نفسه (dedupedTransferIds):
+ // لوط حي معرّفه مسجل هناك كمكرر محذوف يفضل محذوف حتى لو سجل
+ // المخزن نفسه اتمسح من السيرفر يدويًا واللوط الأصلي مش ظاهر في
+ // النسخة دي، فجهاز قديم عنده اللوط حي ما يرجعوش بالمزامنة.
+ // الإحياء المقصود (revivedAt) أو وجوده في transferIds يمنع ده.
+ const ordersByIdEarly=new Map(out.orders.map(o=>[o.id,o]));
+ out.warehouse.forEach(w=>{
+  if(!w||!w.id||w.deleted||!(+w.qty>0)||!w.orderId||w.revivedAt)return;
+  const o=ordersByIdEarly.get(w.orderId);
+  if(o&&Array.isArray(o.dedupedTransferIds)&&
+   o.dedupedTransferIds.includes(w.id)&&
+   !(o.transferIds||[]).includes(w.id)){
+   const t=lotRecordTime(w)+1;
+   w.deleted=true;w.deletedAt=t;w.updatedAt=t;w.dedupedAt=t;
+   w.duplicateOf=w.duplicateOf||
+    (o.transferIds||[]).find(id=>id!==w.id)||"duplicate"}});
+ const groups=new Map();
+ out.warehouse.forEach(w=>{
+  if(w&&w.id&&w.orderId&&!w.deleted&&+w.qty>0){
+   const k=warehouseLotKey(w);
+   if(!groups.has(k))groups.set(k,[]);
+   groups.get(k).push(w)}});
+ groups.forEach(lots=>{
+  if(lots.length<2)return;
+  lots.sort((a,b)=>((Number(a.createdAt)||Number(a.updatedAt)||0)-
+   (Number(b.createdAt)||Number(b.updatedAt)||0))||
+   String(a.id).localeCompare(String(b.id)));
+  const keeper=lots[0];
+  lots.slice(1).forEach(w=>{
+   const t=Math.max(lotRecordTime(keeper),lotRecordTime(w))+1;
+   w.deleted=true;w.deletedAt=t;w.updatedAt=t;
+   w.duplicateOf=keeper.id;w.dedupedAt=t})});
+ const dupByOrder=new Map();
+ out.warehouse.forEach(w=>{
+  if(w&&w.deleted&&w.duplicateOf&&w.orderId){
+   if(!dupByOrder.has(w.orderId))dupByOrder.set(w.orderId,[]);
+   dupByOrder.get(w.orderId).push(w)}});
+ const ordersById=new Map(out.orders.map(o=>[o.id,o]));
+ dupByOrder.forEach((dups,orderId)=>{
+  const o=ordersById.get(orderId);
+  if(!o||o.deleted)return;
+  const before=JSON.stringify([o.transferIds,o.transferred,
+   o.dedupedTransferIds,o.dedupedTransferred]);
+  const dupIds=new Set(dups.map(w=>w.id));
+  o.transferIds=(o.transferIds||[]).filter(id=>!dupIds.has(id));
+  const liveSum=out.warehouse
+   .filter(w=>w.orderId===orderId&&!w.deleted&&+w.qty>0)
+   .reduce((a,w)=>a+(+w.qty||0),0);
+  const extraTotal=dups.reduce((a,w)=>a+(+w.qty||0),0);
+  const unapplied=dups.filter(w=>!o.dedupedTransferIds.includes(w.id));
+  const unappliedQty=unapplied.reduce((a,w)=>a+(+w.qty||0),0);
+  let transferred=Number(o.transferred)||0;
+  if(unappliedQty){
+   if(transferred>=liveSum+unappliedQty)transferred-=unappliedQty;
+   o.dedupedTransferred=Math.max(transferred,liveSum);
+  }else if(o.dedupedTransferred===undefined){
+   // علامة التكرار موجودة وحقل التصحيح ضاع من نسخة قديمة:
+   // الرقم المساوي بالظبط للحي+المكرر معناه المكرر محسوب،
+   // وأي رقم تاني ممكن يكون تاريخي فما نلمسوش ولا نخترع سقف.
+   if(transferred===liveSum+extraTotal){
+    transferred=liveSum;o.dedupedTransferred=liveSum}
+  }else if(transferred>o.dedupedTransferred&&
+   liveSum<=o.dedupedTransferred&&
+   transferred-o.dedupedTransferred<=extraTotal){
+   transferred=o.dedupedTransferred;
+  }else if(transferred>o.dedupedTransferred&&
+   liveSum>o.dedupedTransferred){
+   o.dedupedTransferred=Math.max(transferred,liveSum);
+  }
+  o.transferred=transferred;
+  if(unapplied.length)o.dedupedTransferIds=[...new Set([
+   ...o.dedupedTransferIds,...unapplied.map(w=>w.id)])];
+  const after=JSON.stringify([o.transferIds,o.transferred,
+   o.dedupedTransferIds,o.dedupedTransferred]);
+  if(after!==before)o.metaUpdatedAt=Math.max(Number(o.metaUpdatedAt)||0,
+   ...dups.map(lotRecordTime))+1;
+ });
+}
+// إصلاح قراءة لإقفال يدوي وصل نصه (31/12): لوط المخزن اتكتب على
+// السيرفر وحالة الأوردر فضلت active (transferred=0). لوطات المخزن
+// ما بتتولدش غير من إقفال يدوي، فوجود لوط حي من أوردر لسه active
+// معناه الأوردر اتقفل فعلًا: يتعرض مقفول في الأرشيف بنفس اللوط
+// من غير تكراره ولا ضياع أي سطر. الإرجاع المقصود للشغالة
+// (reopenedAt أحدث من اللوط) ما بيتلعبش فيه، ولوط وصل متأخر
+// لأوردر مقفول بيكمل transferred/transferIds.
+function repairTransferredOrders(out){
+ const lotsByOrder=new Map();
+ out.warehouse.forEach(w=>{
+  if(w.orderId&&!w.deleted&&+w.qty>0){
+   if(!lotsByOrder.has(w.orderId))lotsByOrder.set(w.orderId,[]);
+   lotsByOrder.get(w.orderId).push(w)}});
+ out.orders.forEach(o=>{
+  if(o.deleted)return;
+  const lots=lotsByOrder.get(o.id)||[];
+  if(!lots.length)return;
+  const lotTime=Math.max(...lots.map(w=>
+   Math.max(Number(w.updatedAt)||0,Number(w.createdAt)||0)));
+  if(o.status==="active"&&(Number(o.reopenedAt)||0)>lotTime&&
+   (Number(o.reopenedAt)||0)>=(Number(o.closedAtTs)||0))return;
+  const sum=lots.reduce((a,w)=>a+(+w.qty||0),0);
+  const dupIds=new Set(out.warehouse
+   .filter(w=>w.orderId===o.id&&w.deleted&&w.duplicateOf).map(w=>w.id));
+  const ids=[...new Set([...(o.transferIds||[])
+   .filter(id=>!dupIds.has(id)),...lots.map(w=>w.id)])];
+  const transferred=Math.max(Number(o.transferred)||0,sum);
+  const wasActive=o.status==="active";
+  const changed=wasActive||transferred!==(Number(o.transferred)||0)||
+   JSON.stringify(ids)!==JSON.stringify(o.transferIds||[])||
+   !o.closedAt||!o.closeReason;
+  if(!changed)return;
+  o.status="archived";
+  if(wasActive||!o.closeReason)o.closeReason="إقفال يدوي";
+  if(!o.closedAt)o.closedAt=lots.map(w=>w.date).filter(Boolean).sort()[0];
+  if(!o.closedAtTs&&lotTime)o.closedAtTs=lotTime;
+  o.transferred=transferred;o.transferIds=ids;
+  o.metaUpdatedAt=Math.max(Number(o.metaUpdatedAt)||0,lotTime+1,
+   wasActive?Date.now():0);
+ });
+}
+function normalizeData(d){
+ const out={orders:Array.isArray(d&&d.orders)?d.orders:[],
+  warehouse:Array.isArray(d&&d.warehouse)?d.warehouse:[],
+  settings:normalizeSettings(d&&d.settings),
+  auth:normalizeAuth(d&&d.auth)};
+ out.orders.forEach(normalizeOrder);
+ out.warehouse.forEach(w=>{if(w.diameter===undefined)w.diameter="";
+  w.updatedAt=Number(w.updatedAt)||0});
+ dedupeWarehouseLots(out);
+ repairTransferredOrders(out);
+ return out;
+}
+// ---- تحويل بين حالة البرنامج وشجرة السيرفر (سجل سجل) ----
+const META_FIELDS=["id","status","trial","customer","product","qty","machine",
+ "prog","notes","itemType","length","cableType","strands","diameter","shape",
+ "material","color","plugType","transferred","transferIds","closedAt",
+ "closeReason","closedAtTs","reopenedAt","closeEpoch","dedupedTransferIds",
+ "dedupedTransferred","deleted","deletedAt",
+ "baseStages","metaUpdatedAt","createdAt"];
+function orderMeta(o){const m={};META_FIELDS.forEach(f=>{if(o[f]!==undefined)m[f]=o[f]});return m}
+function dataToTree(d){d=normalizeData(cloneData(d));const tree={orders:{},warehouse:{},
+ settings:d.settings};
+ if(d.auth)tree.auth=d.auth;
+ d.orders.forEach(o=>{const node={meta:orderMeta(o),prodLog:{},deliveries:{}};
+  o.prodLog.forEach(p=>node.prodLog[p.id]=p);
+  o.deliveries.forEach(x=>node.deliveries[x.id]=x);
+  tree.orders[o.id]=node});
+ d.warehouse.forEach(w=>tree.warehouse[w.id]=w);
+ return tree}
+function treeToData(tree){
+ if(!tree)return normalizeData(null);
+ if(tree.data&&!tree.orders) // شكل قديم {data:{...}} قبل الدمج
+  return normalizeData(tree.data);
+ const orders=Object.values(tree.orders||{}).map(node=>{
+  const o=Object.assign({},node.meta||{});
+  o.prodLog=Object.values(node.prodLog||{});
+  o.deliveries=Object.values(node.deliveries||{});
+  return o});
+ return normalizeData({orders,warehouse:Object.values(tree.warehouse||{}),
+  settings:tree.settings,auth:tree.auth});
+}
+// عمليات الرفع = الفرق بين آخر حالة متزامنة والحالة الحالية، سجل سجل.
+function diffOps(prev,next){
+ prev=dataToTree(prev||normalizeData(null));next=dataToTree(next);
+ const ops=[],eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ const walk=(p,n,path)=>{
+  if(eq(p,n))return;
+  const bothObj=p&&n&&typeof p==="object"&&typeof n==="object"&&
+   !Array.isArray(p)&&!Array.isArray(n);
+  // النزول لمستوى السجل بس: orders/{id}/meta|prodLog/{lid}|deliveries/{did}
+  // و warehouse/{id} و settings و auth، وما ننزلش جوه السجل نفسه.
+  const canDescend=path===""||path==="orders"||path==="warehouse"||
+   /^orders\/[^/]+$/.test(path)||/^orders\/[^/]+\/(prodLog|deliveries)$/.test(path);
+  if(bothObj&&canDescend){const keys=new Set([...Object.keys(p),...Object.keys(n)]);
+   keys.forEach(k=>walk(p[k],n[k],path?path+"/"+k:k));return}
+  if(n===undefined)ops.push({method:"DELETE",path});
+  else ops.push({method:"PUT",path,body:n});
+ };
+ walk(prev,next,"");
+ return ops.filter(o=>o.path);
+}
+// دمج نسختين: السطور والدفعات بتتجمع بالـ id (المحذوف يكسب)،
+// وبيانات الأوردر والمخزن والإعدادات الأحدث بتوقيتها تكسب سجل سجل.
+function mergeData(local,server){
+ local=normalizeData(cloneData(local));server=normalizeData(cloneData(server));
+ const lineTime=i=>Math.max(i.updatedAt||0,i.deletedAt||0);
+ const unionLines=(a,b)=>{const m=new Map();
+  (b||[]).forEach(i=>m.set(i.id,i));
+  (a||[]).forEach(i=>{const old=m.get(i.id);
+   if(!old)m.set(i.id,i);
+   // الحذف يكسب دايمًا: دفعة/سطر اتحذف من جهاز ما يرجعش بتعديل
+   // متزامن من جهاز تاني ولا يتخصم مرتين. لو الاتنين محذوفين
+   // الأحدث يكسب، ولو مفيش حذف الأحدث بتوقيته يكسب.
+   else if(i.deleted&&!old.deleted)m.set(i.id,i);
+   else if(!i.deleted&&old.deleted){/* المحذوف يفضل محذوف */}
+   // مخفي ومحسوب على الحساب (حذف من العرض بس) يكسب أي تعديل
+   // متزامن، فالسطر ما يظهرش تاني والكمية تفضل محسوبة مرة واحدة.
+   else if(i.hidden&&!old.hidden)m.set(i.id,i);
+   else if(!i.hidden&&old.hidden){/* المخفي يفضل مخفي */}
+   else if(lineTime(i)>lineTime(old))m.set(i.id,i)});
+  return[...m.values()]};
+ const wh=new Map(server.warehouse.map(w=>[w.id,w]));
+ local.warehouse.forEach(w=>{const old=wh.get(w.id);
+  if(!old)wh.set(w.id,w);
+  // إحياء مقصود بعد إرجاع وإقفال جديد يكسب حذف قديم لنفس المعرّف،
+  // لكن تعديل قديم من جهاز تاني ما يرجعش لوط محذوف أو مكرر.
+  else if(!w.deleted&&old.deleted&&(Number(w.revivedAt)||0)>
+   Math.max(Number(old.deletedAt)||0,Number(old.updatedAt)||0))
+   wh.set(w.id,w);
+  else if(w.deleted&&!old.deleted&&(Number(old.revivedAt)||0)<=
+   Math.max(Number(w.deletedAt)||0,Number(w.updatedAt)||0))
+   wh.set(w.id,w);
+  else if(!w.deleted&&old.deleted){/* المحذوف يفضل محذوف */}
+  else if(!!w.deleted===!!old.deleted&&(w.updatedAt||0)>(old.updatedAt||0))
+   wh.set(w.id,w)});
+ const liveLots=new Map();
+ wh.forEach(w=>{if(w.orderId&&!w.deleted&&+w.qty>0){
+  if(!liveLots.has(w.orderId))liveLots.set(w.orderId,[]);
+  liveLots.get(w.orderId).push(w)}});
+ const dupIdsByOrder=new Map();
+ wh.forEach(w=>{if(w.orderId&&w.deleted&&w.duplicateOf){
+  if(!dupIdsByOrder.has(w.orderId))dupIdsByOrder.set(w.orderId,new Set());
+  dupIdsByOrder.get(w.orderId).add(w.id)}});
+ // transferred الأكبر بيتحفظ عشان لوط حقيقي متأخر ما يضيعش، لكن
+ // dedupedTransferred من النسخة المصححة بيعدي معاه فالقراءة الأخيرة
+ // ترجع الرقم للي بعد شيل المكرر لو الأكبر كان حاسبه مرتين.
+ const transferFields=(lo,so,newer)=>{
+  // المكرر المحذوف معروف من سجل المخزن ومن ميتا الأوردر معًا،
+  // فنسخة قديمة بـtransferIds فيها المكرر ما ترجعوش للحساب.
+  const dupIds=new Set([...(dupIdsByOrder.get(so.id)||[]),
+   ...(lo.dedupedTransferIds||[]),...(so.dedupedTransferIds||[])]);
+  dupIds.forEach(id=>{const w=wh.get(id);
+   if(w&&!w.deleted&&w.revivedAt)dupIds.delete(id)});
+  const dedupedTransferred=newer.dedupedTransferred!==undefined
+   ?newer.dedupedTransferred
+   :lo.dedupedTransferred!==undefined?lo.dedupedTransferred
+   :so.dedupedTransferred;
+  const fields={
+   transferred:Math.max(Number(lo.transferred)||0,
+    Number(so.transferred)||0),
+   transferIds:[...new Set([...(lo.transferIds||[]),
+    ...(so.transferIds||[])].filter(id=>!dupIds.has(id)))],
+   dedupedTransferIds:[...new Set([...(lo.dedupedTransferIds||[]),
+    ...(so.dedupedTransferIds||[])])]};
+  if(dedupedTransferred!==undefined)
+   fields.dedupedTransferred=dedupedTransferred;
+  return fields};
+ const byId=new Map(server.orders.map(o=>[o.id,o]));
+ const merged=server.orders.map(so=>{
+  const lo=local.orders.find(o=>o.id===so.id);
+  if(!lo)return so;
+  const newer=(lo.metaUpdatedAt||0)>(so.metaUpdatedAt||0)?lo:so;
+  let base=newer;
+  // المقفول ما يتكتبش فوقه بمزامنة قديمة active (31/12): لو طرف
+  // مقفول وطرف شغال، القفل يكسب الحالة حتى لو الشغال أحدث
+  // بتوقيته، وباقي الحقول من الأحدث عشان تعديل متزامن ما يضيعش.
+  // الاستثناء إرجاع مقصود للشغالة: reopenedAt أحدث من القفل، أو
+  // إرجاع بنسخة قديمة لوطاته اتحذفت فعلًا ومفيش لوط حي.
+  if((lo.status==="archived")!==(so.status==="archived")&&
+   !lo.deleted&&!so.deleted){
+   const arch=lo.status==="archived"?lo:so,act=arch===lo?so:lo;
+   const archTime=Math.max(Number(arch.closedAtTs)||0,
+    Number(arch.metaUpdatedAt)||0);
+   const explicitReopen=(Number(act.reopenedAt)||0)>archTime;
+   const lotsGoneReopen=(act.metaUpdatedAt||0)>(arch.metaUpdatedAt||0)&&
+    !(liveLots.get(so.id)||[]).length&&(arch.transferIds||[]).length>0&&
+    arch.transferIds.every(id=>{const w=wh.get(id);
+     return !w||w.deleted||!(+w.qty>0)});
+   if(explicitReopen||lotsGoneReopen)base=act;
+   else base=Object.assign(cloneData(newer),{status:"archived",
+    closedAt:arch.closedAt,closeReason:arch.closeReason,
+    closedAtTs:arch.closedAtTs,
+    ...transferFields(lo,so,newer),
+    metaUpdatedAt:Math.max(Number(lo.metaUpdatedAt)||0,
+     Number(so.metaUpdatedAt)||0)});
+  }else if(base.status==="archived"){
+   base=Object.assign(cloneData(base),transferFields(lo,so,newer))}
+  const o=Object.assign(cloneData(base),{
+   prodLog:unionLines(lo.prodLog,so.prodLog),
+   deliveries:unionLines(lo.deliveries,so.deliveries)});
+  return normalizeOrder(o)});
+ local.orders.forEach(lo=>{if(!byId.has(lo.id))merged.push(lo)});
+ const settings=local.settings.updatedAt>server.settings.updatedAt
+  ?local.settings:server.settings;
+ const auth=!server.auth?local.auth:!local.auth?server.auth:
+  ((local.auth.updatedAt||0)>(server.auth.updatedAt||0)?local.auth:server.auth);
+ return normalizeData({orders:merged,warehouse:[...wh.values()],settings,auth});
+}
+// عمليات إصلاح لازم تترفع حتى لو القراءة صلحتها محليًا: serverData
+// نفسه بيعدي على normalize فالفرق العادي ممكن ما يشوفش إن الخام على
+// السيرفر لسه فيه لوط مكرر حي أو transferred حاسب المكرر. هنا بنقارن
+// بالخام ونرفع سجل المكرر المحذوف وميتا الأوردر المصححة مع أول مزامنة.
+function repairSyncOps(raw,data){
+ const ops=[],rawOrders=(raw&&raw.orders)||{},
+  rawWarehouse=(raw&&raw.warehouse)||{};
+ data.warehouse.forEach(w=>{
+  const r=rawWarehouse[w.id];
+  // التومبستون لازم يبقى موجود على السيرفر نفسه، حتى لو السجل
+  // اتمسح منه يدويًا قبل كده: الغياب مش حذف، وأي جهاز قديم عنده
+  // اللوط حي هيشوف الغياب «لسه ما اترفعش» ويرجعه حي بالمزامنة
+  // (ده اللي رجّع لوط أشرف سامى المكرر 1/1/2027 بعد حذفه يدويًا).
+  if(w.deleted&&w.duplicateOf&&(!r||!r.deleted))
+   ops.push({method:"PUT",path:"warehouse/"+w.id,body:cloneData(w)})});
+ data.orders.forEach(o=>{
+  const meta=rawOrders[o.id]&&rawOrders[o.id].meta;
+  if(!meta||o.deleted||o.status!=="archived")return;
+  const liveLot=data.warehouse.some(w=>w.orderId===o.id&&
+   !w.deleted&&+w.qty>0);
+  const dedupeRepair=(o.dedupedTransferIds||[]).length>0;
+  if((liveLot||dedupeRepair)&&
+   (meta.status!=="archived"||
+    (Number(meta.transferred)||0)!==(Number(o.transferred)||0)||
+    JSON.stringify(meta.transferIds||[])!==
+     JSON.stringify(o.transferIds||[])||
+    JSON.stringify(meta.dedupedTransferIds||[])!==
+     JSON.stringify(o.dedupedTransferIds||[])||
+    (meta.dedupedTransferred===undefined?undefined:
+     Number(meta.dedupedTransferred)||0)!==o.dedupedTransferred||
+    (Number(meta.closeEpoch)||0)!==(Number(o.closeEpoch)||0)))
+   ops.push({method:"PUT",path:"orders/"+o.id+"/meta",
+    body:cloneData(orderMeta(o))})});
+ return ops;
+}
+// كلمات السر: بصمة SHA-256 بملح عشوائي، ما بتتخزنش مكشوفة أبدًا.
+async function hashPassword(password,salt){
+ const buf=await crypto.subtle.digest("SHA-256",
+  new TextEncoder().encode(salt+"::"+password));
+ return[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("")}
+function newSalt(){return[...crypto.getRandomValues(new Uint8Array(12))]
+ .map(b=>b.toString(16).padStart(2,"0")).join("")}
+async function makeAuth(managerPw,supervisorPw){
+ const ms=newSalt(),ss=newSalt(),sh=await hashPassword(supervisorPw,ss);
+ return{managerSalt:ms,managerHash:await hashPassword(managerPw,ms),
+  supervisorSalt:ss,supervisorHash:sh,
+  supervisors:[{id:"sup-main",salt:ss,hash:sh}],updatedAt:Date.now()}}
+async function verifyPassword(auth,role,password,supId){
+ auth=normalizeAuth(auth);
+ if(!auth||!password)return false;
+ if(role==="manager")
+  return(await hashPassword(password,auth.managerSalt))===auth.managerHash;
+ const entry=supId?auth.supervisors.find(x=>x.id===supId)
+  :auth.supervisors[0];
+ if(!entry)return false;
+ return(await hashPassword(password,entry.salt))===entry.hash}
+// شجرة النسخة الاحتياطية: البيانات بس، من غير كلمات السر أبدًا،
+// فالاسترجاع ما يقدرش يغير كلمات السر الحالية.
+function backupTree(d){const t=dataToTree(d);delete t.auth;return t}
+// مهلة للاتصال: شبكة معلقة ما توقفش فتح البرنامج، الشغل محلي والمزامنة بعدين.
+async function fetchWithTimeout(url,opts){
+ const ms=(typeof window!=="undefined"&&window.CABLE_FETCH_TIMEOUT_MS)||8000;
+ if(typeof AbortController==="undefined")return fetch(url,opts);
+ const ctl=new AbortController();
+ const timer=setTimeout(()=>ctl.abort(),ms);
+ try{return await fetch(url,Object.assign({},opts,{signal:ctl.signal}))}
+ finally{clearTimeout(timer)}
+}
+async function fetchServer(url){
+ const r=await fetchWithTimeout(url,{headers:{"X-Firebase-ETag":"true"},cache:"no-store"});
+ if(!r.ok)throw new Error("HTTP "+r.status);
+ return{node:await r.json(),etag:r.headers.get("ETag")};
+}
+async function sendOp(base,op){
+ const r=await fetchWithTimeout(base+"/"+op.path+".json",{method:op.method,
+  headers:{"Content-Type":"application/json"},
+  body:op.method==="PUT"?JSON.stringify(op.body):undefined});
+ if(!r.ok)throw new Error("HTTP "+r.status);
+ return r;
+}
+// رفع العمليات كلها في PATCH متعدد المسارات: Firebase بينفذه
+// ذريًا، فإقفال الأوردر ولوط المخزن يوصلوا مع بعض أو ما يوصلوش
+// خالص، ومفيش نص إقفال يوصل ونصه يضيع (31/12).
+async function sendOpsBatch(base,ops){
+ if(!ops.length)return;
+ const body={};
+ ops.forEach(op=>{body[op.path]=op.method==="DELETE"?null:op.body});
+ const r=await fetchWithTimeout(base+".json",{method:"PATCH",
+  headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+ if(r.ok)return r;
+ if(r.status!==400&&r.status!==405)throw new Error("HTTP "+r.status);
+ for(const op of ops)await sendOp(base,op);
+}
+/*SYNC-CORE-END*/
+// ---- ربط المزامنة بالواجهة: صندوق صادر سجل سجل + سحب دوري ----
+let syncing=false,pushTimer=null,pendingRender=false,PREV=null,OUTBOX=[];
+try{OUTBOX=JSON.parse(localStorage.getItem(KEY+"_outbox"))||[]}catch(e){OUTBOX=[]}
+function persistMeta(){try{localStorage.setItem(KEY+"_meta",JSON.stringify(META))}catch(e){}}
+function persistOutbox(){try{localStorage.setItem(KEY+"_outbox",JSON.stringify(OUTBOX))}catch(e){}}
+function fmtSyncTime(ts){if(!ts)return"";const d=new Date(ts);
+ return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")+":"+String(d.getSeconds()).padStart(2,"0")}
+function setSyncStatus(state,msg){
+ const dot=$("#sync-dot"),txt=$("#sync-text");if(!dot||!txt)return;
+ dot.className="sync-dot "+state;
+ txt.textContent=msg+(META.lastSyncAt?" • آخر مزامنة "+fmtSyncTime(META.lastSyncAt):"");
+}
+function syncErrorText(e){
+ const m=String(e&&e.message||e);
+ if(m.includes("403")||m.includes("401"))return"السيرفر رفض الحفظ ("+m+") — شغلك محفوظ على الجهاز وهيترفع أول ما الصلاحية تتظبط";
+ return"غير متصل — شغلك محفوظ على الجهاز وهيترفع لما النت يرجع";
+}
+// الكتابة ما تتمسحش أبدًا بسبب مزامنة أو تحديث حالة:
+// وهو بيكتب (خانة مركزة/مودال/شاشة دخول) إعادة الرسم بتتأجل،
+// ولو اترسمت الشاشة في أي وقت تاني قيم الخانات اللي اتكتبت بتتحفظ وتترجع.
+function fieldKey(el){
+ if(!el||el.type==="file")return null;
+ if(el.id)return "id:"+el.id;
+ const cls=el.classList&&[...el.classList]
+  .find(c=>c==="withdraw"||c==="withdraw-order");
+ if(cls&&el.dataset&&el.dataset.id)return "cls:"+cls+":"+el.dataset.id;
+ return null;
+}
+function findField(key){
+ if(key.startsWith("id:")){
+  const id=key.slice(3);
+  return document.getElementById?document.getElementById(id):$("#"+id)}
+ const p=key.split(":");
+ return document.querySelector("."+p[1]+'[data-id="'+p[2]+'"]');
+}
+function fieldDirty(el){
+ if(!el||el.type==="file")return false;
+ if(el.type==="checkbox"||el.type==="radio")
+  return el.checked!==el.defaultChecked;
+ if(el.tagName==="SELECT"){
+  const opts=el.options?[...el.options]:[];
+  const def=opts.find(o=>o.defaultSelected)||opts[0];
+  return el.value!==(def?def.value:"")}
+ return String(el.value??"")!==String(el.defaultValue??"");
+}
+function snapshotFields(){
+ const snap=new Map();let focus=null;
+ document.querySelectorAll("input,textarea,select").forEach(el=>{
+  const k=fieldKey(el);if(!k)return;
+  const isFocus=document.activeElement===el,dirty=fieldDirty(el);
+  if(!dirty&&!isFocus)return;
+  snap.set(k,{value:el.value,checked:el.checked,hidden:el.hidden,dirty});
+  if(isFocus)focus={key:k,start:el.selectionStart,end:el.selectionEnd}});
+ const details=[...document.querySelectorAll("details")].map(d=>d.open);
+ return{snap,focus,details};
+}
+function restoreFields(s){
+ s.snap.forEach((v,k)=>{
+  const el=findField(k);if(!el)return;
+  if(el.type==="checkbox"||el.type==="radio")el.checked=v.checked;
+  else if(v.dirty)el.value=v.value;
+  if(v.dirty&&typeof v.hidden==="boolean")el.hidden=v.hidden;
+  if(el.tagName==="SELECT"&&el.id){
+   const c=$("#"+el.id+"-custom");
+   if(c&&el.value==="__custom__")c.hidden=false}});
+ const item=$("#n-item"),plug=$("#plug-wrap");
+ if(item&&plug)plug.style.display=item.value==="وصلة لمبة"?"none":"";
+ [...document.querySelectorAll("details")]
+  .forEach((d,i)=>{if(s.details[i])d.open=true});
+ if(s.focus){const el=findField(s.focus.key);
+  if(el){el.focus();
+   try{if(s.focus.start!=null)
+    el.setSelectionRange(s.focus.start,s.focus.end)}catch(e){}}}
+}
+function renderPreservingFields(){
+ const s=snapshotFields();render();restoreFields(s)}
+function userBusy(){
+ if($("#modal").classList.contains("open"))return true;
+ if(!$("#login-screen").hidden)return true;
+ const a=document.activeElement;
+ return !!(a&&["INPUT","TEXTAREA","SELECT"].includes(a.tagName));
+}
+function safeRender(){if(!ROLE)return;
+ if(userBusy()){pendingRender=true;
+  setSyncStatus(OUTBOX.length?"dirty":"ok","في تحديث جديد هيظهر لما تخلص الإدخال");return}
+ pendingRender=false;renderPreservingFields()}
+function stampChanged(){
+ if(!PREV)return;
+ const now=Date.now();
+ S.orders.forEach(o=>{const p=PREV.orders.find(x=>x.id===o.id);
+  if(!p||JSON.stringify(orderMeta(p))!==JSON.stringify(orderMeta(o)))
+   o.metaUpdatedAt=Math.max(now,(o.metaUpdatedAt||0)+1)});
+ S.warehouse.forEach(w=>{const p=PREV.warehouse.find(x=>x.id===w.id);
+  if(!p||JSON.stringify(p)!==JSON.stringify(w))
+   w.updatedAt=Math.max(now,(w.updatedAt||0)+1)});
+}
+function enqueueOps(ops){
+ ops.forEach(op=>{OUTBOX=OUTBOX.filter(o=>o.path!==op.path);OUTBOX.push(op)});
+ persistOutbox();META.dirty=OUTBOX.length>0;persistMeta();
+}
+function schedulePush(){stampChanged();S=normalizeData(S);persistLocal();
+ if(PREV)enqueueOps(diffOps(PREV,S));PREV=cloneData(S);
+ // الرفع ما بيحصلش أبدًا قبل سحب ودمج: أوتبوكس قديم فيه لوط حي
+ // اتحذف على السيرفر كان بيترفع الأول فيرجّع المحذوف، فكل رفع
+ // بيعدي على pullSync اللي بيبني الصادر من الدمج الحالي.
+ clearTimeout(pushTimer);pushTimer=setTimeout(()=>pullSync(),350)}
+// الصادر لازم يعكس الحالة الحالية دايمًا، مش صورة قديمة: عملية
+// رفع سجل راح من الحالة الحالية أو بقى محذوف فيها ما تترفعش
+// بصورتها الحية القديمة، وتتبدل بسجل الحذف الحالي نفسه.
+function sanitizeOutbox(){
+ if(!OUTBOX.length)return;
+ const tree=dataToTree(S),kept=[];
+ OUTBOX.forEach(op=>{
+  const cur=op.path.split("/").reduce(
+   (n,k)=>n==null?undefined:n[k],tree);
+  if(op.method==="DELETE"){if(cur===undefined)kept.push(op);return}
+  if(cur===undefined)return;
+  kept.push({method:"PUT",path:op.path,body:cloneData(cur)})});
+ OUTBOX=[...new Map(kept.map(o=>[o.path,o])).values()];
+ persistOutbox()}
+async function flushOutbox(fromPull){
+ if(syncing||!OUTBOX.length)return;
+ if(pulling&&!fromPull)return; // السحب هيبني الصادر من الدمج ويرفعه
+ if(!firstPullOk){ // مفيش سحب ناجح لسه: الرفع الأعمى ممنوع
+  setSyncStatus("off",syncErrorText(lastPullError));return}
+ sanitizeOutbox();
+ if(!OUTBOX.length){META.dirty=false;persistMeta();return}
+ syncing=true;setSyncStatus("syncing","جاري رفع التعديلات للسيرفر…");
+ let ok=false;
+ try{
+  // الدفعة كلها PATCH ذري واحد، واللي يتشال من الصادر هو نفس
+  // العمليات اللي اتبعتت بالهوية: عملية جديدة لنفس المسار وصلت
+  // أثناء الرفع تفضل مستنية دورها وما تتمسحش من غير ما تتبعت.
+  while(OUTBOX.length){
+   const batch=OUTBOX.slice();
+   await sendOpsBatch(DB_BASE,batch);
+   OUTBOX=OUTBOX.filter(op=>!batch.includes(op));
+   persistOutbox();
+  }
+  ok=true;
+  META.dirty=false;META.lastSyncAt=Date.now();persistMeta();
+  setSyncStatus("ok","متصل ومتزامن");
+ }catch(e){setSyncStatus("off",syncErrorText(e))}
+ syncing=false;
+ // جديد وصل أثناء الرفع يعدي على سحب ودمج قبل ما يترفع،
+ // فما يرجعش سجل اتحذف على السيرفر في نفس اللحظة.
+ if(ok&&OUTBOX.length)pullSync();
+}
+let pulling=false,firstPullDone=false,firstPullOk=false,lastPullError=null;
+// السحب بيجيب فروع البيانات بس، مش فرع النسخ الاحتياطية،
+// عشان النسخ المحفوظة ما تنزلش مع كل دورة مزامنة.
+async function fetchServerNode(){
+ const parts=["orders","warehouse","settings","auth"];
+ const vals=await Promise.all(parts.map(p=>
+  fetchServer(DB_BASE+"/"+p+".json").then(r=>r.node)));
+ const node={};parts.forEach((p,i)=>{if(vals[i]!=null)node[p]=vals[i]});
+ if(Object.keys(node).length)return node;
+ const legacy=await fetchServer(DB_BASE+"/data.json");
+ return legacy.node?{data:legacy.node}:null}
+async function pullSync(){
+ if(pulling)return;pulling=true;
+ try{
+  const node=await fetchServerNode();
+  firstPullOk=true;lastPullError=null;
+  const legacy=node&&node.data&&!node.orders;
+  const serverData=treeToData(node);
+  const before=JSON.stringify(S);
+  S=mergeData(S,serverData);
+  // تومبستون المكرر اللي مش موجود على الخام (اتمسح يدويًا) أو
+  // لسه حي عليه يتجدد توقيته قبل الرفع، فيكسب أي رفع قديم لنفس
+  // المعرّف حتى على جهاز لسه على نسخة أقدم بتحسم بالتوقيت.
+  // أول ما التومبستون يوصل السيرفر التوقيت بيقف وما بيتجددش تاني.
+  const rawWarehouse=(node&&node.warehouse)||{},nowTs=Date.now();
+  S.warehouse.forEach(w=>{
+   if(w.deleted&&w.duplicateOf){
+    const r=rawWarehouse[w.id];
+    if(!r||!r.deleted){
+     const t=Math.max(nowTs,(Number(w.deletedAt)||0)+1,
+      (Number(w.updatedAt)||0)+1);
+     w.deletedAt=t;w.updatedAt=t}}});
+  persistLocal();
+  // أي شغل محلي لسه ما وصلش السيرفر يتحول لعمليات سجل سجل ويترفع،
+  // من غير ما يمسح اللي وصل من الطرف التاني.
+  let ops=diffOps(serverData,S);
+  // إقفال وصل نصه أو لوط مخزن مكرر على السيرفر: القراءة صلحته
+  // محليًا، والإصلاح نفسه يترفع للسيرفر عشان الخام يتظبط مش
+  // العرض بس، والمكرر يبقى سجل محذوف (تومبستون) على السيرفر
+  // نفسه بدل 280,000 في المخزن، وحتى لو كان اتمسح يدويًا قبل
+  // كده التومبستون يرجع يتحط مكانه عشان الحذف ما يرجعش حي من
+  // جهاز قديم عنده اللوط أو أوتبوكس قديم (رجوع 1/1/2027).
+  ops.push(...repairSyncOps(node,S));
+  if(legacy)ops.push({method:"DELETE",path:"data"},
+   {method:"DELETE",path:"updatedAt"},{method:"DELETE",path:"updatedBy"});
+  // الصادر يتبني من الدمج الحالي بس ويحل محل أي أوتبوكس قديم:
+  // عملية مستنية من نسخة/جلسة قديمة ترفع لوط حي اتحذف بتتلغي
+  // هنا، والشغل المحلي الحقيقي موجود في الدمج فبيفضل في الفرق.
+  OUTBOX=[...new Map(ops.map(o=>[o.path,o])).values()];
+  persistOutbox();META.dirty=OUTBOX.length>0;persistMeta();
+  PREV=cloneData(S);
+  META.lastSyncAt=Date.now();persistMeta();
+  setSyncStatus(OUTBOX.length?"dirty":"ok",
+   OUTBOX.length?"في تعديلات بتترفع للسيرفر…":"متصل ومتزامن");
+  if(JSON.stringify(S)!==before)safeRender();
+  flushOutbox(true);maybeAutoBackup();
+ }catch(e){lastPullError=e;setSyncStatus("off",syncErrorText(e))}
+ pulling=false;firstPullDone=true;onFirstPull();
+}
+// المزامنة سحب ودمج الأول دايمًا، والرفع بيحصل من جوه السحب
+// بعد الدمج، فمفيش رفع أعمى يرجّع سجل محذوف على السيرفر.
+function syncNow(){pullSync()}
+function initSync(){
+ setSyncStatus("syncing","جاري الاتصال بالسيرفر…");
+ pullSync();
+ setInterval(()=>{
+  if(pendingRender&&!userBusy()){pendingRender=false;renderPreservingFields()}
+  pullSync(); // سحب ودمج الأول، والرفع من جوه السحب بعد الدمج
+ },5000);
+ window.addEventListener("online",()=>{syncNow();checkAppUpdate()});
+ window.addEventListener("offline",()=>
+  setSyncStatus("off","غير متصل — شغلك محفوظ على الجهاز وهيترفع لما النت يرجع"));
+ document.addEventListener("visibilitychange",()=>{
+  if(!document.hidden){syncNow();checkAppUpdate()}});
+ window.addEventListener("focus",checkAppUpdate);
+ checkAppUpdate();
+ setInterval(checkAppUpdate,5*60*1000);
+}
+// البرنامج لينك واحد على السيرفر: لو اترفعت نسخة أحدث، يظهر زرار
+// تحديث واضح، ودوسة واحدة عليه تحدث على طول. الفحص بيشتغل بس لما
+// البرنامج مفتوح من لينك، ولو مفيش نت بيعدي من غير ما يعطل الشغل.
+const APP_VERSION="2027-01-01-unified-19-orange-industrial";
+let updateChecking=false,updateAvailable=false;
+function showUpdateButton(){
+ if($("#update-bar"))return;
+ const bar=document.createElement("button");
+ bar.type="button";bar.id="update-bar";
+ bar.textContent="🔄 في تحديث متاح — دوس هنا";
+ bar.onclick=applyAppUpdate;
+ const main=document.querySelector("main");
+ if(main)main.prepend(bar);
+}
+function applyAppUpdate(){
+ const bar=$("#update-bar");
+ if(typeof navigator!=="undefined"&&navigator.onLine===false){
+  toast("مفيش نت دلوقتي، دوس على التحديث لما النت يرجع");return}
+ if(bar){bar.disabled=true;bar.textContent="جاري التحديث…"}
+ try{const url=new URL(location.href);
+  url.searchParams.set("_update",Date.now());
+  location.replace(url.toString())}
+ catch(e){location.reload()}
+}
+async function checkAppUpdate(){
+ if(!/^https?:$/.test(location.protocol))return;
+ if(updateChecking)return;updateChecking=true;
+ try{
+  const url=new URL(location.href);url.hash="";
+  url.searchParams.set("_check",Date.now());
+  const r=await fetch(url.toString(),{cache:"no-store"});
+  if(!r.ok)return;const t=await r.text();
+  const m=t.match(/APP_VERSION="([^"]+)"/);
+  if(!m)return;
+  if(m[1]!==APP_VERSION){updateAvailable=true;showUpdateButton()}
+  else{updateAvailable=false;const bar=$("#update-bar");
+   if(bar&&bar.remove)bar.remove()}
+ }catch(e){/* مفيش نت: الشغل يكمل عادي والفحص الجاي يجرب تاني */}
+ finally{updateChecking=false}
+}
+
+// ---- النسخة الاحتياطية على السحابة (زي برنامج العمال) ----
+// نسخة يومية تلقائية + نسخ يدوية، محفوظة على السيرفر داخل فرع
+// cables في backups، وبياناتها الوصفية في backupsMeta عشان القايمة
+// تتعرض من غير تنزيل النسخ نفسها. آخر ١٤ نسخة يومية و٦ يدوية.
+async function putNode(path,body){
+ const r=await fetchWithTimeout(DB_BASE+"/"+path+".json",{method:"PUT",
+  headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+ if(!r.ok)throw new Error("HTTP "+r.status)}
+async function deleteNode(path){
+ const r=await fetchWithTimeout(DB_BASE+"/"+path+".json",{method:"DELETE"});
+ if(!r.ok)throw new Error("HTTP "+r.status)}
+async function createBackup(kind,note){
+ const now=Date.now(),id=kind==="daily"?today():"manual-"+now;
+ const meta={createdAt:now,kind,by:actorName(),note:note||"",
+  orders:S.orders.filter(o=>!o.deleted).length};
+ await putNode("backups/"+id,{createdAt:now,by:meta.by,tree:backupTree(S)});
+ await putNode("backupsMeta/"+id,meta);
+ pruneBackups().catch(()=>{});
+ return{id,meta}}
+async function pruneBackups(){
+ const{node}=await fetchServer(DB_BASE+"/backupsMeta.json");
+ if(!node)return;
+ const ids=Object.keys(node);
+ const daily=ids.filter(id=>/^\d{4}-\d{2}-\d{2}$/.test(id)).sort().reverse();
+ const manual=ids.filter(id=>id.startsWith("manual-")).sort().reverse();
+ for(const id of[...daily.slice(14),...manual.slice(6)]){
+  await deleteNode("backups/"+id);await deleteNode("backupsMeta/"+id)}}
+let autoBackupRunning=false;
+function maybeAutoBackup(){
+ if(!ROLE||!S.auth||autoBackupRunning)return;
+ if(!S.orders.length&&!S.warehouse.length)return;
+ let last="";try{last=localStorage.getItem(KEY+"_lastAutoBackup")||""}catch(e){}
+ if(last===today())return;
+ autoBackupRunning=true;
+ createBackup("daily").then(()=>{
+  try{localStorage.setItem(KEY+"_lastAutoBackup",today())}catch(e){}
+ }).catch(()=>{}).finally(()=>{autoBackupRunning=false})}
+async function manualBackup(){
+ if(ROLE!=="manager")return;
+ try{await createBackup("manual");toast("اتاخدت نسخة احتياطية على السحابة");
+  loadBackupList()}
+ catch(e){toast("النسخة ما اتاخدتش: "+syncErrorText(e))}}
+function backupWhen(ts){const d=new Date(ts);
+ return d.toISOString().slice(0,10)+" "+fmtSyncTime(ts)}
+async function loadBackupList(){
+ if(ROLE!=="manager")return;
+ const box=$("#backup-list");
+ try{
+  const{node}=await fetchServer(DB_BASE+"/backupsMeta.json");
+  const ids=node?Object.keys(node).sort((a,b)=>
+   (node[b].createdAt||0)-(node[a].createdAt||0)):[];
+  backupListHtml=ids.length?ids.map(id=>{const m=node[id];
+   return `<div class="mini-row"><span class="grow">${backupWhen(m.createdAt)}
+   <br><span class="sub">${m.kind==="daily"?"نسخة يومية تلقائية":"نسخة يدوية"}${
+   m.note?" — "+esc(m.note):""} • أوردرات: ${fmt(m.orders)} • أخدها: ${esc(m.by||"")}</span></span>
+   <button class="btn small warn" onclick="restoreBackupAsk('${id}')">استرجاع</button></div>`}).join("")
+   :'<p class="sub">لسه مفيش نسخ محفوظة على السحابة.</p>';
+ }catch(e){backupListHtml='<p class="sub">ما قدرتش أجيب النسخ: '
+  +esc(syncErrorText(e))+"</p>"}
+ if(box)box.innerHTML=backupListHtml}
+function restoreBackupAsk(id){
+ if(ROLE!=="manager")return;
+ ask("استرجاع النسخة الاحتياطية؟",
+  "<p>البيانات الحالية هتتبدل باللي في النسخة دي وتتزامن على السيرفر. "+
+  "قبل الاسترجاع هتتاخد نسخة يدوية من البيانات الحالية زيادة أمان، "+
+  "وكلمات السر الحالية مش هتتغير.</p>","استرجاع النسخة",
+  ()=>restoreBackup(id),true)}
+async function restoreBackup(id){
+ if(ROLE!=="manager")return;
+ try{
+  await createBackup("manual","قبل استرجاع نسخة");
+  const{node}=await fetchServer(DB_BASE+"/backups/"+id+".json");
+  if(!node||!node.tree)throw new Error("النسخة مش موجودة على السيرفر");
+  const curAuth=S.auth,curSups=normalizeSettings(S.settings).supervisors;
+  const restored=treeToData(node.tree);
+  restored.auth=curAuth; // كلمات السر الحالية زي ما هي
+  const authIds=new Set((curAuth.supervisors||[]).map(x=>x.id));
+  restored.settings.supervisors=
+   restored.settings.supervisors.filter(x=>authIds.has(x.id));
+  if(!restored.settings.supervisors.length)
+   restored.settings.supervisors=curSups;
+  S=normalizeData(restored);
+  openOrderId=null;openDailyId=null;openDailyDay=null;openProdLogId=null;openDeliveryLogId=null;
+  save();render();loadBackupList();
+  toast("اتسترجعت النسخة الاحتياطية، وكلمات السر زي ما هي");
+ }catch(e){toast("الاسترجاع ما تمش: "+syncErrorText(e))}}
+
+// ---- الدخول: مدير / مشرف، كل واحد بكلمة سره وصلاحياته ----
+let loginRole="manager",authScreenKind=null;
+function applySettingsUI(){
+ if(ROLE==="supervisor"&&CURRENT_SUP_ID&&S.auth&&
+  !supervisorList().some(x=>x.id===CURRENT_SUP_ID)){
+  logout();toast("حساب المشرف ده اتشال من المدير");return}
+ const name=supervisorName();
+ const title=!ROLE?"برنامج الكابلات والوصلات":
+  ROLE==="manager"?"برنامج الكابلات والوصلات — المدير"
+  :"برنامج الكابلات والوصلات — المشرف: "+name;
+ try{document.title=title}catch(e){}
+ const h1=document.querySelector("header h1");if(h1)h1.textContent=title;
+ const line=$("#supervisor-line");
+ if(line)line.textContent=!ROLE?"":ROLE==="manager"
+  ?"المشرفين: "+supervisorList().map(x=>x.name).join("، ")
+  :"المشرف: "+name;
+ const lo=$("#logout-btn");if(lo)lo.hidden=!ROLE;
+ if(ROLE==="supervisor"&&!supervisorCanTab(tab))tab=firstSupervisorTab();
+ renderTabs();
+}
+function renderTabs(){
+ const nav=$("#tabs");if(!nav)return;
+ // شريط سفلي بأيقونات: الشغالة، البيان، «＋ جديد» بارز في النص،
+ // المخزن، الأرشيف، الإعدادات. المشرف يشوف تبويبات صلاحياته بس،
+ // وزرار «جديد» للمدير بس زي ما كان تبويب أوردر جديد.
+ const all=[["active","الشغالة","الشغالة","🏭"],
+  ["daily","البيان","البيان اليومي","📋"],
+  ["new","جديد","أوردر جديد","＋"],
+  ["store","المخزن","المخزن","📦"],
+  ["archive","الأرشيف","الأرشيف","🗄️"],
+  ["settings","الإعدادات","الإعدادات","⚙️"]];
+ const list=ROLE==="manager"?all:ROLE==="supervisor"
+  ?all.filter(([k])=>supervisorCanTab(k)):[];
+ nav.innerHTML=list.map(([k,label,full,icon])=>
+  `<button data-tab="${k}" aria-label="${full}" class="${k===tab?"on":""}${k==="new"?" fab":""}"><span class="ic">${icon}</span>${label}</button>`).join("");
+ nav.querySelectorAll("button").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+ nav.style.display=ROLE?"flex":"none";
+}
+function showAuth(html,kind){
+ // نفس الشاشة المعروضة ما تتعادش رسمها أبدًا: إعادة الرسم بتمسح
+ // اللي اتكتب في الخانات (ده كان سبب اختفاء كلمة السر أثناء الكتابة،
+ // لأن كل دورة مزامنة كانت بترسم شاشة الإعداد من الأول).
+ if(authScreenKind===kind&&!$("#login-screen").hidden)return;
+ $("#login-screen").innerHTML=html;
+ $("#login-screen").hidden=false;authScreenKind=kind}
+function hideAuth(){$("#login-screen").hidden=true;authScreenKind=null}
+function onFirstPull(){
+ if(ROLE)return;
+ if(S.auth){
+  if(authScreenKind!=="login")showLogin();
+  else refreshLoginSupervisors();
+  return}
+ // السيرفر رافض (401) أو النت قاطع: البرنامج يفتح ويشتغل محليًا،
+ // والإعداد الأولي يتم على الجهاز ويترفع لوحده أول ما السيرفر يقبل.
+ if(!firstPullDone)return;
+ if(authScreenKind!=="setup")showSetup();
+ else updateSetupNote();
+}
+function setupOfflineText(){
+ return "المزامنة واقفة دلوقتي: "+syncErrorText(lastPullError)+
+ ". كمّل الإعداد عادي، البرنامج هيشتغل على الجهاز وكلمات السر والشغل "+
+ "هيترفعوا لوحدهم أول ما السيرفر يقبل."}
+function updateSetupNote(){
+ // تحديث التنبيه واسم المشرف بس، من غير لمس خانات كلمات السر.
+ const note=$("#setup-offline-note");
+ if(note){note.hidden=firstPullOk;
+  if(!firstPullOk)note.textContent=setupOfflineText()}
+ const label=$("#setup-sup-label");
+ if(label)label.textContent="كلمة سر المشرف ("+supervisorName()+")";
+}
+function showSetup(){
+ showAuth(`<div class="card"><h2>إعداد أولي — كلمات السر</h2>
+ <div class="alert" id="setup-offline-note" ${firstPullOk?"hidden":""}>${
+ firstPullOk?"":esc(setupOfflineText())}</div>
+ <p class="sub">دي أول مرة البرنامج يفتح. انت المدير: حط كلمة سر ليك وكلمة سر
+ للمشرف، وكل واحد هيدخل بكلمة سره ويشوف صلاحياته بس. كلمات السر بتتسجل
+ كبصمة مشفرة، مش مكشوفة، وتقدر تغيرها بعدين من الإعدادات.</p>
+ <label>كلمة سر المدير</label>
+ <input type="password" id="setup-mgr" autocomplete="new-password" placeholder="٤ حروف أو أرقام على الأقل">
+ <label>تأكيد كلمة سر المدير</label>
+ <input type="password" id="setup-mgr2" autocomplete="new-password">
+ <label id="setup-sup-label">كلمة سر المشرف (${esc(supervisorName())})</label>
+ <input type="password" id="setup-sup" autocomplete="new-password" placeholder="٤ حروف أو أرقام على الأقل">
+ <div class="row"><button class="btn" onclick="doSetup()">حفظ وبدء الشغل</button></div>
+ <p class="sub">ادّي المشرف كلمة سره بس، وكلمة سر المدير تفضل معاك انت.</p></div>`,"setup");
+}
+async function doSetup(){
+ const mgr=$("#setup-mgr").value,mgr2=$("#setup-mgr2").value,sup=$("#setup-sup").value;
+ if(mgr.length<4||sup.length<4)return toast("كلمة السر ٤ حروف أو أرقام على الأقل");
+ if(mgr!==mgr2)return toast("تأكيد كلمة سر المدير مش مطابق");
+ if(mgr===sup)return toast("كلمة سر المشرف لازم تبقى مختلفة عن كلمة سر المدير");
+ S.auth=await makeAuth(mgr,sup);save();enterAs("manager",false);
+ toast(firstPullOk?"اتظبطت كلمات السر، أهلًا بيك يا بوب"
+  :"اتظبطت كلمات السر على الجهاز، وهتترفع للسيرفر أول ما يقبل. أهلًا بيك يا بوب");
+}
+function loginSupervisorOptions(selected){
+ return supervisorList().map(x=>
+  `<option value="${esc(x.id)}" ${x.id===selected?"selected":""}>${esc(x.name)}</option>`).join("")}
+function refreshLoginSupervisors(){
+ const sel=$("#login-supervisor");if(!sel)return;
+ const cur=sel.value;sel.innerHTML=loginSupervisorOptions(cur);
+ if(cur)sel.value=cur}
+function showLogin(){
+ showAuth(`<div class="card"><h2>دخول البرنامج</h2>
+ <p class="sub">اختار انت مين واكتب كلمة السر.</p>
+ <div class="seg">
+ <button id="login-as-manager" class="${loginRole==="manager"?"on":""}"
+  onclick="pickLoginRole('manager')">المدير</button>
+ <button id="login-as-supervisor" class="${loginRole==="supervisor"?"on":""}"
+  onclick="pickLoginRole('supervisor')">مشرف</button></div>
+ <div id="login-sup-wrap" ${loginRole==="supervisor"?"":"hidden"}>
+ <label>اسم المشرف</label>
+ <select id="login-supervisor">${loginSupervisorOptions()}</select></div>
+ <label>كلمة السر</label>
+ <input type="password" id="login-pw" autocomplete="current-password"
+  onkeydown="if(event.key==='Enter')doLogin()">
+ <label class="perm-row"><input type="checkbox" id="login-remember">
+ <span>افتكرني على الجهاز ده<small>ما تفعّلهاش على جهاز مش بتاعك</small></span></label>
+ <div class="row"><button class="btn" onclick="doLogin()">دخول</button></div></div>`,"login");
+ const pw=$("#login-pw");if(pw)pw.focus();
+}
+function pickLoginRole(r){
+ loginRole=r;
+ // تبديل الزرارين بس، من غير إعادة رسم تمسح كلمة السر المكتوبة.
+ const mgr=$("#login-as-manager"),sup=$("#login-as-supervisor");
+ if(!mgr||!sup||authScreenKind!=="login"){showLogin();return}
+ mgr.classList.toggle("on",r==="manager");
+ sup.classList.toggle("on",r==="supervisor");
+ const wrap=$("#login-sup-wrap");
+ if(wrap)wrap.hidden=r!=="supervisor";
+}
+async function doLogin(){
+ const pw=$("#login-pw").value;
+ const supId=loginRole==="supervisor"
+  ?($("#login-supervisor")?$("#login-supervisor").value:""):null;
+ if(!await verifyPassword(S.auth,loginRole,pw,supId))
+  return toast("كلمة السر غلط، حاول تاني");
+ enterAs(loginRole,$("#login-remember").checked,supId);
+}
+function enterAs(role,remember,supId){
+ ROLE=role;CURRENT_SUP_ID=role==="supervisor"
+  ?(supId||(supervisorList()[0]||{}).id||null):null;hideAuth();
+ tab=role==="manager"?"active":firstSupervisorTab();
+ openOrderId=null;openDailyId=null;openDailyDay=null;openProdLogId=null;openDeliveryLogId=null;
+ activeSearch="";
+ const saved=role==="supervisor"&&CURRENT_SUP_ID
+  ?"supervisor:"+CURRENT_SUP_ID:role;
+ try{sessionStorage.setItem("cableRole",saved);
+  if(remember)localStorage.setItem("cableRememberRole",saved);
+  else localStorage.removeItem("cableRememberRole")}catch(e){}
+ render();syncNow();
+}
+function logout(){
+ ROLE=null;CURRENT_SUP_ID=null;openOrderId=null;openDailyId=null;
+ openDailyDay=null;openProdLogId=null;openDeliveryLogId=null;activeSearch="";
+ try{sessionStorage.removeItem("cableRole");
+  localStorage.removeItem("cableRememberRole")}catch(e){}
+ applySettingsUI();showLogin();
+}
+async function setSupervisorPassword(id,pw){
+ if(pw.length<4){toast("كلمة سر المشرف ٤ حروف أو أرقام على الأقل");return false}
+ if(await verifyPassword(S.auth,"manager",pw)){
+  toast("كلمة سر المشرف لازم تبقى مختلفة عن كلمة سر المدير");return false}
+ for(const other of(normalizeAuth(S.auth).supervisors||[])){
+  if(other.id!==id&&await verifyPassword(S.auth,"supervisor",pw,other.id)){
+   toast("كلمة السر دي بتاعة مشرف تاني، اختار واحدة مختلفة");return false}}
+ const salt=newSalt(),hash=await hashPassword(pw,salt);
+ const auth=normalizeAuth(S.auth);
+ const entry=auth.supervisors.find(x=>x.id===id);
+ if(entry){entry.salt=salt;entry.hash=hash}
+ else auth.supervisors.push({id,salt,hash});
+ auth.updatedAt=Date.now();S.auth=normalizeAuth(auth);save();
+ return true}
+async function changeSupervisorPw(id){
+ id=id||(supervisorList()[0]||{}).id;
+ const pw=$("#set-sup-pw").value;
+ if(await setSupervisorPassword(id,pw)){
+  render();toast("اتغيرت كلمة سر المشرف، بلّغه بالجديدة")}}
+async function changeManagerPw(){
+ const cur=$("#set-mgr-cur").value,pw=$("#set-mgr-new").value;
+ if(!await verifyPassword(S.auth,"manager",cur))
+  return toast("كلمة سر المدير الحالية غلط");
+ if(pw.length<4)return toast("كلمة السر الجديدة ٤ حروف أو أرقام على الأقل");
+ for(const sup of(normalizeAuth(S.auth).supervisors||[]))
+  if(await verifyPassword(S.auth,"supervisor",pw,sup.id))
+   return toast("كلمة سر المدير لازم تبقى مختلفة عن كلمة سر المشرف");
+ const salt=newSalt();
+ S.auth=normalizeAuth(Object.assign({},S.auth,{managerSalt:salt,
+  managerHash:await hashPassword(pw,salt),updatedAt:Date.now()}));
+ save();render();toast("اتغيرت كلمة سر المدير");
+}
+
+// ---- الإعدادات (المدير بس): المشرفين والعمال والنسخة الاحتياطية ----
+function touchSettings(mutate){
+ const st=normalizeSettings(S.settings);mutate(st);
+ st.supervisorName=st.supervisors[0].name;
+ st.permissions=st.supervisors[0].permissions;
+ st.updatedAt=Math.max(Date.now(),(st.updatedAt||0)+1);
+ S.settings=st;save();render()}
+function permRows(prefix,p){
+ const row=(key,title,sub)=>`<label class="perm-row"><input type="checkbox" id="${prefix}-${key}" ${p[key]?"checked":""}>
+  <span>${title}<small>${sub}</small></span></label>`;
+ return row("dailyEntry","إدخال البيان اليومي","يدخل إنتاج التقطيع والكبس والحقن")
+ +row("viewActive","عرض الشغالة","يشوف الأوردرات الشغالة ومراحلها")
+ +row("deleteDaily","حذف وتعديل سطر بيان غلط","يحذف أو يعدل سطر بيان دخله بالغلط")
+ +row("store","المخزن","يشوف تبويب المخزن ويتعامل معاه ويسحب منه على الأوردرات")
+ +row("delivery","تسجيل الخارج","يسجل دفعات الخارج من كارت الأوردر (محتاج عرض الشغالة مفتوح عشان يوصل للكارت)")}
+function readPerms(prefix){return{
+ dailyEntry:$("#"+prefix+"-dailyEntry").checked,
+ viewActive:$("#"+prefix+"-viewActive").checked,
+ deleteDaily:$("#"+prefix+"-deleteDaily").checked,
+ store:$("#"+prefix+"-store").checked,
+ delivery:$("#"+prefix+"-delivery").checked}}
+function renderSettings(){if(ROLE!=="manager")return;
+ const st=normalizeSettings(S.settings);
+ const supCards=st.supervisors.map((sup,i)=>{
+  const prefix=i===0?"set":"sup-"+sup.id;
+  const nameId=i===0?"set-supervisor":"sup-name-"+sup.id;
+  const pwId=i===0?"set-sup-pw":"sup-pw-"+sup.id;
+  return `<div class="card"><h2>المشرف: ${esc(sup.name)}</h2>
+ <label>${i===0?"اسم المشرف الحالي":"اسم المشرف"}</label>
+ <input id="${nameId}" value="${esc(sup.name)}" maxlength="60" placeholder="مثال: سارة طلعت">
+ <h3>صلاحيات المشرف</h3>${permRows(prefix,sup.permissions)}
+ <label>كلمة سر المشرف الجديدة (سيبها فاضية لو مش هتغيرها)</label>
+ <input type="password" id="${pwId}" autocomplete="new-password">
+ <div class="row"><button class="btn" onclick="saveSupervisor('${sup.id}')">حفظ المشرف</button>
+ ${st.supervisors.length>1?`<button class="btn danger" onclick="deleteSupervisorAsk('${sup.id}')">شيل المشرف</button>`:""}</div></div>`}).join("");
+ const workerRows=st.workers.length?st.workers.map(w=>
+  `<div class="mini-row"><span class="grow">${esc(w.name)}</span>
+  <button class="btn small alt" onclick="editWorker('${w.id}')">تعديل</button>
+  <button class="btn small danger" onclick="deleteWorker('${w.id}')">حذف</button></div>`).join("")
+  :'<p class="sub">لسه مفيش عمال مسجلين. ضيف أسماء العمال مرة واحدة، واللي بيسجل البيان هيختار الاسم من قايمة منسدلة.</p>';
+ $("#tab-settings").innerHTML=`<div class="card"><h2>الإعدادات</h2>
+ <p class="sub">انت اللي بتعيّن المشرفين وبتحدد صلاحيات كل واحد، وكل مشرف
+ يدخل باسمه وكلمة سره. سطور البيان بتفضل مسجلة باسم اللي دخلها.</p></div>
+ ${supCards}
+ <div class="card"><h2>إضافة مشرف جديد</h2>
+ <label>اسم المشرف</label><input id="new-sup-name" maxlength="60" placeholder="اسم المشرف التاني">
+ <label>كلمة سر المشرف</label>
+ <input type="password" id="new-sup-pw" autocomplete="new-password" placeholder="٤ حروف أو أرقام على الأقل">
+ <h3>صلاحياته</h3>${permRows("new-sup",{dailyEntry:true,viewActive:true,deleteDaily:true,store:false,delivery:false})}
+ <div class="row"><button class="btn" onclick="addSupervisor()">إضافة المشرف</button></div></div>
+ <div class="card"><h2>العمال</h2>
+ <p class="sub">سجل أسماء العمال مرة واحدة، وخانة العامل في البيان اليومي
+ هتبقى قايمة منسدلة بالأسماء دي، مع إمكانية كتابة اسم جديد بايده.</p>
+ ${workerRows}
+ <label>اسم عامل جديد</label><input id="new-worker-name" maxlength="60" placeholder="اسم العامل">
+ <div class="row"><button class="btn" onclick="addWorker()">إضافة العامل</button></div></div>
+ <div class="card"><h2>النسخة الاحتياطية على السحابة</h2>
+ <p class="sub">البرنامج بياخد نسخة احتياطية تلقائيًا كل يوم وبيحفظها على
+ السيرفر، وآخر نسخ بتفضل موجودة تقدر ترجع لأي واحدة منها. الاسترجاع
+ بيبدل البيانات باللي في النسخة، وكلمات السر الحالية ما بتتغيرش.</p>
+ <div class="row"><button class="btn" onclick="manualBackup()">خد نسخة احتياطية دلوقتي</button>
+ <button class="btn alt" onclick="loadBackupList()">عرض النسخ المحفوظة</button></div>
+ <div id="backup-list">${backupListHtml}</div></div>
+ <div class="card"><h2>كلمة سر المدير</h2>
+ <label>كلمة السر الحالية</label>
+ <input type="password" id="set-mgr-cur" autocomplete="current-password">
+ <label>كلمة السر الجديدة</label>
+ <input type="password" id="set-mgr-new" autocomplete="new-password">
+ <div class="row"><button class="btn" onclick="changeManagerPw()">تغيير كلمة سر المدير</button></div></div>`;
+}
+
+async function saveSupervisor(id){
+ const st=normalizeSettings(S.settings),i=st.supervisors.findIndex(x=>x.id===id);
+ if(i<0)return;
+ const prefix=i===0?"set":"sup-"+id;
+ const name=$("#"+(i===0?"set-supervisor":"sup-name-"+id)).value.trim();
+ if(!name)return toast("اكتب اسم المشرف");
+ if(st.supervisors.some(x=>x.id!==id&&x.name===name))
+  return toast("في مشرف تاني بنفس الاسم");
+ const pw=$("#"+(i===0?"set-sup-pw":"sup-pw-"+id)).value;
+ if(pw&&!(await setSupervisorPassword(id,pw)))return;
+ touchSettings(s=>{const sup=s.supervisors.find(x=>x.id===id);
+  sup.name=name;sup.permissions=readPerms(prefix)});
+ toast("اتحفظ المشرف "+name+"، والإعدادات بتتزامن عنده")}
+async function addSupervisor(){
+ const name=$("#new-sup-name").value.trim(),pw=$("#new-sup-pw").value;
+ if(!name)return toast("اكتب اسم المشرف الجديد");
+ if(normalizeSettings(S.settings).supervisors.some(x=>x.name===name))
+  return toast("في مشرف بنفس الاسم");
+ if(pw.length<4)return toast("كلمة سر المشرف ٤ حروف أو أرقام على الأقل");
+ const id="sup-"+uid(),perms=readPerms("new-sup");
+ if(!(await setSupervisorPassword(id,pw)))return;
+ touchSettings(s=>s.supervisors.push({id,name,permissions:perms}));
+ toast("اتضاف المشرف "+name+"، اديله كلمة سره يدخل بيها")}
+function deleteSupervisorAsk(id){
+ const st=normalizeSettings(S.settings),sup=st.supervisors.find(x=>x.id===id);
+ if(!sup||st.supervisors.length<2)return;
+ ask("شيل المشرف "+esc(sup.name)+"؟",
+  "<p>مش هيقدر يدخل البرنامج تاني. سطور البيان اللي دخلها قبل كده هتفضل باسمه زي ما هي.</p>",
+  "شيل المشرف",()=>{
+   if(S.auth)S.auth=normalizeAuth(Object.assign({},S.auth,{
+    supervisors:(S.auth.supervisors||[]).filter(x=>x.id!==id),
+    updatedAt:Date.now()}));
+   touchSettings(s=>{s.supervisors=s.supervisors.filter(x=>x.id!==id)});
+   toast("اتشال المشرف "+sup.name)},true)}
+function addWorker(){
+ const name=$("#new-worker-name").value.trim();
+ if(!name)return toast("اكتب اسم العامل");
+ if(normalizeSettings(S.settings).workers.some(w=>w.name===name))
+  return toast("العامل ده مسجل قبل كده");
+ touchSettings(s=>s.workers.push({id:"worker-"+uid(),name}));
+ toast("اتسجل العامل "+name)}
+// تصليح اسم عامل اتكتب غلط في القايمة، وبيتزامن من الإعدادات.
+// سطور البيان القديمة بتفضل باسمها زي ما هي ما بتتكسرش.
+function editWorker(id){
+ if(ROLE!=="manager")return;
+ const w=normalizeSettings(S.settings).workers.find(x=>x.id===id);if(!w)return;
+ showModal(`<h2>تعديل اسم العامل</h2>
+ <p class="sub">الاسم الجديد هيظهر في قايمة البيان، وسطوره القديمة هتفضل بالاسم القديم زي ما هي.</p>
+ <label>اسم العامل</label><input id="ew-name" maxlength="60" value="${esc(w.name)}" placeholder="اسم العامل">
+ <div class="row"><button class="btn" onclick="saveEditWorker('${id}')">حفظ التعديل</button><button class="btn alt" onclick="closeModal()">إلغاء</button></div>`)}
+function saveEditWorker(id){
+ if(ROLE!=="manager")return;
+ const name=$("#ew-name").value.trim();
+ if(!name)return toast("اكتب اسم العامل");
+ if(normalizeSettings(S.settings).workers.some(w=>w.id!==id&&w.name===name))
+  return toast("في عامل تاني بنفس الاسم");
+ touchSettings(s=>{const w=s.workers.find(x=>x.id===id);if(w)w.name=name});
+ closeModal();toast("اتعدل اسم العامل إلى "+name)}
+function deleteWorker(id){
+ const w=normalizeSettings(S.settings).workers.find(x=>x.id===id);if(!w)return;
+ ask("حذف العامل "+esc(w.name)+"؟",
+  "<p>هيتشال من قايمة الاختيار في البيان، وسطوره القديمة هتفضل باسمه.</p>",
+  "حذف",()=>{touchSettings(s=>{s.workers=s.workers.filter(x=>x.id!==id)});
+   toast("اتحذف العامل "+w.name)},true)}
+function saveSettings(){ // توافق مع الشكل القديم: حفظ أول مشرف
+ const first=normalizeSettings(S.settings).supervisors[0];
+ if(first)saveSupervisor(first.id)}
+
+S=normalizeData(S);persistLocal();PREV=cloneData(S);
+try{const saved=sessionStorage.getItem("cableRole")||
+ localStorage.getItem("cableRememberRole");
+ if(S.auth&&saved==="manager")ROLE="manager";
+ else if(S.auth&&saved&&saved.startsWith("supervisor")){
+  ROLE="supervisor";
+  const sid=saved.split(":")[1];
+  CURRENT_SUP_ID=supervisorList().some(x=>x.id===sid)?sid
+   :(supervisorList()[0]||{}).id||null}}catch(e){}
+if(ROLE)tab=ROLE==="manager"?"active":
+ firstSupervisorTab();
+render();
+if(!ROLE){if(S.auth)showLogin();
+ else showAuth(`<div class="card"><h2>برنامج الكابلات والوصلات</h2>
+ <p class="sub">جاري الاتصال بالسيرفر…</p></div>`,"connecting")}
+initSync();
+</script>
+</body>
+</html>
